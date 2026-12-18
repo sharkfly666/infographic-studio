@@ -8,7 +8,7 @@ description: >-
   BPMN cross-lane swimlanes, hierarchical WBS/org/mindmap trees, governance/security tier stacks,
   project roadmaps, system topologies, or before/after comparison visuals
   (信息图、修改信息图、更新架构图、系统架构图、模块划分图、全景图、数据看板、时序图、交互时序图、流程图、审批流程图、泳道图、跨泳道BPMN图、组织架构图、能力拆解树、WBS脑图、风控分层图、演进路线图、对比图、拓扑图).
-version: 1.3.0
+version: 1.0.0
 license: PolyForm-Noncommercial-1.0.0
 ---
 

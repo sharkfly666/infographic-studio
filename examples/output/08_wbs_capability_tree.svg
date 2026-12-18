@@ -191,5 +191,5 @@
 <text x="267.36" y="554.28" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="700" text-anchor="middle">企业级平台能力体系</text>
 <text x="267.36" y="574.12" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">产品与技术能力分解 WBS</text>
 <text x="24" y="988" fill="#64748B" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">注：本图使用 Infographic Studio 原生 `draw_tree_diagram(orientation=&#x27;LR&#x27;)` 纯净模式生成；切换 `orientation=&#x27;TB&#x27;` 可直接输出纵向组织架构图。</text>
-<text x="1576" y="988" fill="#64748B" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" text-anchor="end">Tree &amp; Mindmap Showcase · Infographic Studio v1.3</text>
+<text x="1576" y="988" fill="#64748B" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" text-anchor="end">Tree &amp; Mindmap Showcase · Infographic Studio v1.0</text>
 </svg>

@@ -246,5 +246,5 @@
 <text x="929.13" y="902.4" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700">应用底座 vs 运行保障</text>
 <text x="842.61" y="923.4" fill="#475569" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.3">公共 SDK、AI 编排与削峰通路归 D07；全栈监控、多活容灾与信息安全归 D09。</text>
 <text x="24" y="972" fill="#64748B" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">注：本图演示 `swimlane-governance` 原型（端到端横向业务泳道 + 四层纵深分工栈 + 边界裁决速查）。</text>
-<text x="1576" y="972" fill="#64748B" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" text-anchor="end">Swimlane &amp; Governance Showcase · Infographic Studio v1.3</text>
+<text x="1576" y="972" fill="#64748B" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" text-anchor="end">Swimlane &amp; Governance Showcase · Infographic Studio v1.0</text>
 </svg>

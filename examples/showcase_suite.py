@@ -752,7 +752,7 @@ def gen_06_decision_flowchart(reg: SeriesRegistry) -> Path:
     ])
     c.draw_footnote(
         left_text="注：本图使用 Infographic Studio 原生 `draw_flowchart` 条件分支引擎生成，支持自动端口路由与语义化分支胶囊。",
-        right_text="Flowchart Showcase · Infographic Studio v1.1",
+        right_text="Flowchart Showcase · Infographic Studio v1.0",
     )
     return c.save(OUT_DIR / "06_decision_flowchart.svg")
 
@@ -887,7 +887,7 @@ def gen_08_wbs_capability_tree(reg: SeriesRegistry) -> Path:
 
     c.draw_footnote(
         left_text="注：本图使用 Infographic Studio 原生 `draw_tree_diagram(orientation='LR')` 纯净模式生成；切换 `orientation='TB'` 可直接输出纵向组织架构图。",
-        right_text="Tree & Mindmap Showcase · Infographic Studio v1.3",
+        right_text="Tree & Mindmap Showcase · Infographic Studio v1.0",
     )
     return c.save(OUT_DIR / "08_wbs_capability_tree.svg")
 
@@ -977,7 +977,7 @@ def gen_09_module_catalog_matrix(reg: SeriesRegistry) -> Path:
 
     c.draw_footnote(
         left_text="注：本目录采用纯净结构化视图（1680px 加权三栏网格 + 自适应同行等高）；若需标注优先级或进度状态，可按需开启语义色与角标。",
-        right_text="Module Matrix Showcase · Infographic Studio v1.3",
+        right_text="Module Matrix Showcase · Infographic Studio v1.0",
     )
     return c.save(OUT_DIR / "09_module_catalog_matrix.svg")
 
@@ -1074,7 +1074,7 @@ def gen_10_executive_panorama(reg: SeriesRegistry) -> Path:
     )
     c.draw_footnote(
         left_text="注：本全景图演示 `kpi-panorama` 原型（KPI 指标带 + 三列渐变头清单 + 堆叠柱状图），所有维度标签均由业务数据驱动。",
-        right_text="Executive Panorama Showcase · Infographic Studio v1.3",
+        right_text="Executive Panorama Showcase · Infographic Studio v1.0",
     )
     return c.save(OUT_DIR / "10_executive_panorama.svg")
 
@@ -1165,7 +1165,7 @@ def gen_11_swimlane_governance(reg: SeriesRegistry) -> Path:
     c.set_y(bot_y + bot_h + 6.0)
     c.draw_footnote(
         left_text="注：本图演示 `swimlane-governance` 原型（端到端横向业务泳道 + 四层纵深分工栈 + 边界裁决速查）。",
-        right_text="Swimlane & Governance Showcase · Infographic Studio v1.3",
+        right_text="Swimlane & Governance Showcase · Infographic Studio v1.0",
     )
     return c.save(OUT_DIR / "11_swimlane_governance.svg")
 
@@ -1243,7 +1243,7 @@ def gen_12_org_wbs_tree_tb(reg: SeriesRegistry) -> Path:
     ])
     c.draw_footnote(
         left_text="注：本图演示 `draw_tree_diagram(orientation='TB')` 纵向组织架构/WBS 分解树，底部可自由混排 KPI 指标卡。",
-        right_text="Org Chart TB Showcase · Infographic Studio v1.3",
+        right_text="Org Chart TB Showcase · Infographic Studio v1.0",
     )
     return c.save(OUT_DIR / "12_org_wbs_tree_tb.svg")
 
