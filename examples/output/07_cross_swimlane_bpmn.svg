@@ -80,7 +80,7 @@
 <text x="1348.61" y="61.5" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">5 阶段标准闭环</text>
 <rect x="1176.33" y="41" width="103.87" height="32" rx="16" fill="#3B82F6" fill-opacity="0.22" stroke="#3B82F6" stroke-width="1.2"/>
 <text x="1228.27" y="61.5" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">4 大协同角色</text>
-<text x="48" y="54" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700">星云平台跨部门客户工单协同与智能仲裁泳道图（BPMN）</text>
+<text x="48" y="54" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700">跨部门客户工单协同与智能仲裁泳道图（BPMN）</text>
 <text x="48" y="79" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13">4 大角色横向泳道 × 5 个处理阶段｜完整展示跨角色纵向交接、智能判断分流与升级兜底闭环</text>
 <rect x="24" y="108" width="1552" height="668" rx="10" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
 <g transform="translate(44,124) scale(1.12)" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2 14 5.5 8 8.8 2 5.5 8 2.2Z"/><path d="m2 8.5 6 3.3 6-3.3"/><path d="m2 11.3 6 3.2 6-3.2"/></g>

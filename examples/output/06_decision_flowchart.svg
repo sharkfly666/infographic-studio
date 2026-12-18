@@ -80,7 +80,7 @@
 <text x="1351.72" y="61.5" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">自动拦截 + 人工兜底</text>
 <rect x="1164.15" y="41" width="103.87" height="32" rx="16" fill="#F59E0B" fill-opacity="0.22" stroke="#F59E0B" stroke-width="1.2"/>
 <text x="1216.09" y="61.5" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">2 层判断门禁</text>
-<text x="48" y="54" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700">星云平台智能风控审核与自动化发布决策流程图</text>
+<text x="48" y="54" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700">智能风控审核与自动化发布决策流程图</text>
 <text x="48" y="79" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13">标准条件分支流程图｜覆盖准入校验、双层自动化判断门禁、异常人工复核与退回整改闭环</text>
 <rect x="24" y="108" width="1552" height="474" rx="10" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
 <g transform="translate(44,124) scale(1.12)" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3.2"/><circle cx="8" cy="8" r="1" fill="#1B365D" stroke="none"/></g>

@@ -80,7 +80,7 @@
 <text x="1380.9" y="61.5" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">4 横 + 1 纵</text>
 <rect x="1235.45" y="41" width="90.93" height="32" rx="16" fill="#3B82F6" fill-opacity="0.22" stroke="#3B82F6" stroke-width="1.2"/>
 <text x="1280.92" y="61.5" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">9 大业务域</text>
-<text x="48" y="54" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700">星云企业级云原生平台 · 总体系统架构图</text>
+<text x="48" y="54" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700">企业级云原生平台 · 总体系统架构图</text>
 <text x="48" y="79" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13">4 横分层（多端触点 / 核心业务中台 / 云原生与 AI 底座 / 开放网关总线）+ 1 纵贯穿（统一运维与安全保障）</text>
 <rect x="24" y="108" width="319.5" height="52" rx="8" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
 <rect x="24" y="108" width="6" height="52" rx="3" fill="#2563EB"/>

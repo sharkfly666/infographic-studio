@@ -80,7 +80,7 @@
 <text x="1392.89" y="61.5" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">9 大业务域</text>
 <rect x="1219.34" y="41" width="118.08" height="32" rx="16" fill="#3B82F6" fill-opacity="0.22" stroke="#3B82F6" stroke-width="1.2"/>
 <text x="1278.38" y="61.5" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">总计 1,420 人天</text>
-<text x="48" y="54" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700">星云平台年度研发投入与优先级规划看板</text>
+<text x="48" y="54" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700">企业级平台年度研发投入与优先级规划看板</text>
 <text x="48" y="79" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13">基于年度 37 项重点需求测算｜按优先级梯度（P0 必保 / P1 重点 / P2 演进 / 日常运维）结构化呈现预算分布</text>
 <rect x="24" y="108" width="300.8" height="82" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3" filter="url(#cardShadow)"/>
 <rect x="24" y="108" width="6" height="82" rx="3" fill="#1E3A5F"/>

@@ -82,7 +82,7 @@
 <text x="1347.99" y="61.5" fill="#92400E" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" text-anchor="middle">进行中 5</text>
 <rect x="1233.59" y="42" width="70.93" height="30" rx="6" fill="#DEF7EC" stroke="#84E1BC" stroke-width="1.2"/>
 <text x="1269.06" y="61.5" fill="#03543F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" text-anchor="middle">已完成 5</text>
-<text x="48" y="54" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700">星云平台年度演进路线图与架构升级收益全景</text>
+<text x="48" y="54" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700">企业级平台年度演进路线图与架构升级收益全景</text>
 <text x="48" y="79" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13">分四阶段平滑演进（底座夯实 → 核心突破 → AI 与生态扩张 → 多活自愈收官）｜按交付进度跟踪关键里程碑</text>
 <rect x="24" y="108" width="1552" height="544" rx="10" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
 <text x="44" y="138" fill="#1B365D" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15.5" font-weight="700">一、年度四阶段并行交付路线图（菱形 ◆ 为关键架构评审 / 上线里程碑）</text>

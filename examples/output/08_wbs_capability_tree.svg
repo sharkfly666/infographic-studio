@@ -80,7 +80,7 @@
 <text x="1372.59" y="61.5" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">18 项核心能力</text>
 <rect x="1204.62" y="41" width="103.87" height="32" rx="16" fill="#3B82F6" fill-opacity="0.22" stroke="#3B82F6" stroke-width="1.2"/>
 <text x="1256.56" y="61.5" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">4 大战略支柱</text>
-<text x="48" y="54" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700">星云平台产品能力全景拆解树与项目 WBS 架构图</text>
+<text x="48" y="54" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700">企业级平台产品能力全景拆解树与项目 WBS 架构图</text>
 <text x="48" y="79" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13">支持横向能力脑图（LR）与纵向组织/WBS 树（TB）｜纯净结构模式，按战略支柱清晰分层</text>
 <rect x="24" y="108" width="1552" height="854" rx="10" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
 <g transform="translate(44,124) scale(1.12)" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2 14 5.5 8 8.8 2 5.5 8 2.2Z"/><path d="m2 8.5 6 3.3 6-3.3"/><path d="m2 11.3 6 3.2 6-3.2"/></g>
@@ -188,7 +188,7 @@
 <path d="M 490.73,558 C 518.81,558 516.65,663 544.73,663" fill="none" stroke="#4F46E5" stroke-width="1.6"/>
 <path d="M 490.73,558 C 518.81,558 516.65,852 544.73,852" fill="none" stroke="#334155" stroke-width="1.6"/>
 <rect x="44" y="527" width="446.73" height="62" rx="10" fill="url(#hdrGrad)" filter="url(#cardShadow)"/>
-<text x="267.36" y="554.28" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="700" text-anchor="middle">星云数智平台能力体系</text>
+<text x="267.36" y="554.28" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="700" text-anchor="middle">企业级平台能力体系</text>
 <text x="267.36" y="574.12" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">产品与技术能力分解 WBS</text>
 <text x="24" y="988" fill="#64748B" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">注：本图使用 Infographic Studio 原生 `draw_tree_diagram(orientation=&#x27;LR&#x27;)` 纯净模式生成；切换 `orientation=&#x27;TB&#x27;` 可直接输出纵向组织架构图。</text>
 <text x="1576" y="988" fill="#64748B" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" text-anchor="end">Tree &amp; Mindmap Showcase · Infographic Studio v1.3</text>

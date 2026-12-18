@@ -2,7 +2,7 @@
 """Generic, Public-Safe Showcase Suite for Infographic Studio (Complete 13-Diagram Gallery).
 
 Generates 13 publication-grade infographics for a fictional cloud-native enterprise
-platform ("星云企业级数智平台 / NebulaCloud") using a shared SeriesRegistry
+platform ("Enterprise Cloud-Native Platform") using a shared SeriesRegistry
 covering 100% of all 14 supported archetypes and SDK primitives:
   01. 01_system_architecture        — Layered Architecture (Pure Structural 4H + 1V + Dark Footer)
   02. 02_resource_dashboard         — KPI & Resource Allocation Dashboard (KPI + H-Bar + Donut + Table)
@@ -59,7 +59,7 @@ def build_shared_registry() -> SeriesRegistry:
 def gen_01_system_architecture(reg: SeriesRegistry) -> Path:
     c = InfographicCanvas(width=1600, registry=reg)
     c.draw_header(
-        title="星云企业级云原生平台 · 总体系统架构图",
+        title="企业级云原生平台 · 总体系统架构图",
         subtitle="4 横分层（多端触点 / 核心业务中台 / 云原生与 AI 底座 / 开放网关总线）+ 1 纵贯穿（统一运维与安全保障）",
         badges=[
             {"text": "9 大业务域", "color": "#3B82F6"},
@@ -212,7 +212,7 @@ def gen_01_system_architecture(reg: SeriesRegistry) -> Path:
 def gen_02_resource_dashboard(reg: SeriesRegistry) -> Path:
     c = InfographicCanvas(width=1600, registry=reg)
     c.draw_header(
-        title="星云平台年度研发投入与优先级规划看板",
+        title="企业级平台年度研发投入与优先级规划看板",
         subtitle="基于年度 37 项重点需求测算｜按优先级梯度（P0 必保 / P1 重点 / P2 演进 / 日常运维）结构化呈现预算分布",
         badges=[
             {"text": "总计 1,420 人天", "color": "#3B82F6"},
@@ -340,7 +340,7 @@ def gen_02_resource_dashboard(reg: SeriesRegistry) -> Path:
 def gen_03_delivery_roadmap(reg: SeriesRegistry) -> Path:
     c = InfographicCanvas(width=1600, registry=reg)
     c.draw_header(
-        title="星云平台年度演进路线图与架构升级收益全景",
+        title="企业级平台年度演进路线图与架构升级收益全景",
         subtitle="分四阶段平滑演进（底座夯实 → 核心突破 → AI 与生态扩张 → 多活自愈收官）｜按交付进度跟踪关键里程碑",
         counters=[
             {"text": "已完成 5", "status": "emerald"},
@@ -451,7 +451,7 @@ def gen_03_delivery_roadmap(reg: SeriesRegistry) -> Path:
 def gen_04_ai_pipeline_topology(reg: SeriesRegistry) -> Path:
     c = InfographicCanvas(width=1600, registry=reg)
     c.draw_header(
-        title="星云平台 AI 编排底座与高并发数据链路拓扑图",
+        title="企业级 AI 编排底座与高并发数据链路拓扑图",
         subtitle="覆盖端侧多渠道接入、开放网关、AI 编排推理与安全护栏的端到端技术拓扑与 SLA 验收边界",
         badges=[
             {"text": "端到端 < 200ms", "color": "#10B981"},
@@ -637,7 +637,7 @@ def gen_04_ai_pipeline_topology(reg: SeriesRegistry) -> Path:
 def gen_05_sequence_diagram(reg: SeriesRegistry) -> Path:
     c = InfographicCanvas(width=1600, registry=reg)
     c.draw_header(
-        title="星云平台分布式订单支付与异步履约时序图",
+        title="分布式订单支付与异步履约交互时序图",
         subtitle="完整呈现幂等防重校验、库存预扣、支付网关同步/异步回调及异常补偿机制｜端到端关键链路 SLA 标注",
         badges=[
             {"text": "5 大核心参与者", "color": "#3B82F6"},
@@ -700,7 +700,7 @@ def gen_05_sequence_diagram(reg: SeriesRegistry) -> Path:
 def gen_06_decision_flowchart(reg: SeriesRegistry) -> Path:
     c = InfographicCanvas(width=1600, registry=reg)
     c.draw_header(
-        title="星云平台智能风控审核与自动化发布决策流程图",
+        title="智能风控审核与自动化发布决策流程图",
         subtitle="标准条件分支流程图｜覆盖准入校验、双层自动化判断门禁、异常人工复核与退回整改闭环",
         badges=[
             {"text": "2 层判断门禁", "color": "#F59E0B"},
@@ -760,7 +760,7 @@ def gen_06_decision_flowchart(reg: SeriesRegistry) -> Path:
 def gen_07_cross_swimlane_bpmn(reg: SeriesRegistry) -> Path:
     c = InfographicCanvas(width=1600, registry=reg)
     c.draw_header(
-        title="星云平台跨部门客户工单协同与智能仲裁泳道图（BPMN）",
+        title="跨部门客户工单协同与智能仲裁泳道图（BPMN）",
         subtitle="4 大角色横向泳道 × 5 个处理阶段｜完整展示跨角色纵向交接、智能判断分流与升级兜底闭环",
         badges=[
             {"text": "4 大协同角色", "color": "#3B82F6"},
@@ -813,7 +813,7 @@ def gen_07_cross_swimlane_bpmn(reg: SeriesRegistry) -> Path:
 def gen_08_wbs_capability_tree(reg: SeriesRegistry) -> Path:
     c = InfographicCanvas(width=1600, registry=reg)
     c.draw_header(
-        title="星云平台产品能力全景拆解树与项目 WBS 架构图",
+        title="企业级平台产品能力全景拆解树与项目 WBS 架构图",
         subtitle="支持横向能力脑图（LR）与纵向组织/WBS 树（TB）｜纯净结构模式，按战略支柱清晰分层",
         badges=[
             {"text": "4 大战略支柱", "color": "#3B82F6"},
@@ -828,7 +828,7 @@ def gen_08_wbs_capability_tree(reg: SeriesRegistry) -> Path:
         right_text="共 4 大战略支柱 · 18 项能力叶节点",
         orientation="LR",
         root={
-            "title": "星云数智平台能力体系",
+            "title": "企业级平台能力体系",
             "sub": "产品与技术能力分解 WBS",
             "children": [
                 {
@@ -895,7 +895,7 @@ def gen_08_wbs_capability_tree(reg: SeriesRegistry) -> Path:
 def gen_09_module_catalog_matrix(reg: SeriesRegistry) -> Path:
     c = InfographicCanvas(width=1680, registry=reg)
     c.draw_header(
-        title="星云企业级云原生平台 · 系统模块与能力全景目录（共 68 项模块）",
+        title="企业级云原生平台 · 系统模块与能力全景目录（共 68 项模块）",
         subtitle="覆盖 D01–D09 九大业务域及 24 个一级子模块｜纯净结构化目录视图，支持按业务域快速归口与检索",
         badges=[
             {"text": "9 大业务域", "color": "#3B82F6"},
@@ -985,7 +985,7 @@ def gen_09_module_catalog_matrix(reg: SeriesRegistry) -> Path:
 def gen_10_executive_panorama(reg: SeriesRegistry) -> Path:
     c = InfographicCanvas(width=1600, registry=reg)
     c.draw_header(
-        title="星云平台年度重点能力规划全景图（37 项重点需求分梯队总览）",
+        title="企业级平台年度重点能力规划全景图（37 项重点需求分梯队总览）",
         subtitle="统筹全平台 68 项能力基座与 37 项年度重点需求｜按 P0 必保 / P1 重点演进 / P2 技术攻坚三梯队呈现及业务域分布统计",
         badges=[
             {"text": "总能力 68 项", "color": "#3B82F6"},
@@ -1082,7 +1082,7 @@ def gen_10_executive_panorama(reg: SeriesRegistry) -> Path:
 def gen_11_swimlane_governance(reg: SeriesRegistry) -> Path:
     c = InfographicCanvas(width=1600, registry=reg)
     c.draw_header(
-        title="星云平台核心业务协同链路与治理边界全景图",
+        title="企业级平台核心业务协同链路与治理边界全景图",
         subtitle="端到端三大价值流闭环（智能触达 → 交易履约 → 诊断复盘）｜四层纵深安全分工与五项领域边界裁决速查",
         badges=[
             {"text": "3 大价值流闭环", "color": "#3B82F6"},
@@ -1173,7 +1173,7 @@ def gen_11_swimlane_governance(reg: SeriesRegistry) -> Path:
 def gen_12_org_wbs_tree_tb(reg: SeriesRegistry) -> Path:
     c = InfographicCanvas(width=1600, registry=reg)
     c.draw_header(
-        title="星云平台研发组织架构与敏捷特性团队拓扑图",
+        title="企业级平台研发组织架构与敏捷特性团队拓扑图",
         subtitle="纵向组织树（orientation='TB'）｜按业务域边界实施康威定律对齐，明确端到端交付权责",
         badges=[
             {"text": "4 大研发集群", "color": "#3B82F6"},
@@ -1188,7 +1188,7 @@ def gen_12_org_wbs_tree_tb(reg: SeriesRegistry) -> Path:
         right_text="总编制：120 人 · 8 支全栈特性小队",
         orientation="TB",
         root={
-            "title": "星云平台技术研发中心（CTO）",
+            "title": "平台技术研发中心（CTO）",
             "sub": "统筹架构治理 · 质量红线 · 交付效能",
             "children": [
                 {
