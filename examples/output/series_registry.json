@@ -1,0 +1,50 @@
+{
+  "theme": "executive-navy",
+  "status_labels": {
+    "default": "标准",
+    "rose": "重点",
+    "emerald": "正向",
+    "amber": "关注",
+    "slate": "辅助",
+    "violet": "协同",
+    "teal": "集成"
+  },
+  "domains": {
+    "D01": {
+      "name": "核心交易与订单",
+      "color": "#1D4ED8"
+    },
+    "D02": {
+      "name": "增长与营销引擎",
+      "color": "#0284C7"
+    },
+    "D03": {
+      "name": "数据智能与推荐",
+      "color": "#0D9488"
+    },
+    "D04": {
+      "name": "合作伙伴与供应",
+      "color": "#0F766E"
+    },
+    "D05": {
+      "name": "智能客服与诊断",
+      "color": "#4F46E5"
+    },
+    "D06": {
+      "name": "经营分析与配置",
+      "color": "#2563EB"
+    },
+    "D07": {
+      "name": "云原生与 AI 底座",
+      "color": "#0369A1"
+    },
+    "D08": {
+      "name": "开放网关与集成",
+      "color": "#1E40AF"
+    },
+    "D09": {
+      "name": "统一运维与安全",
+      "color": "#334155"
+    }
+  }
+}

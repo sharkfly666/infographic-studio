@@ -1,0 +1,352 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
+<defs>
+  <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#132A4A"/>
+    <stop offset="55%" stop-color="#1E4273"/>
+    <stop offset="100%" stop-color="#285894"/>
+  </linearGradient>
+  <linearGradient id="layerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#1D3F6E"/>
+    <stop offset="100%" stop-color="#2A5894"/>
+  </linearGradient>
+  <linearGradient id="opsGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#1E3A5F"/>
+    <stop offset="100%" stop-color="#335C85"/>
+  </linearGradient>
+  <linearGradient id="redHdr" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#B91C1C"/>
+    <stop offset="100%" stop-color="#DC2626"/>
+  </linearGradient>
+  <linearGradient id="greenHdr" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#047857"/>
+    <stop offset="100%" stop-color="#059669"/>
+  </linearGradient>
+  <linearGradient id="amberHdr" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#B45309"/>
+    <stop offset="100%" stop-color="#D97706"/>
+  </linearGradient>
+  <linearGradient id="blueHdr" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#1D4ED8"/>
+    <stop offset="100%" stop-color="#2563EB"/>
+  </linearGradient>
+  <linearGradient id="indigoHdr" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#4338CA"/>
+    <stop offset="100%" stop-color="#4F46E5"/>
+  </linearGradient>
+  <linearGradient id="tealHdr" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#0F4C5C"/>
+    <stop offset="100%" stop-color="#0D9488"/>
+  </linearGradient>
+  <linearGradient id="slateHdr" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#1E293B"/>
+    <stop offset="100%" stop-color="#334155"/>
+  </linearGradient>
+  <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="108%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+  </filter>
+  <marker id="arrNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#1E3A5F"/>
+  </marker>
+  <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748B"/>
+  </marker>
+  <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284C7"/>
+  </marker>
+  <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#0D9488"/>
+  </marker>
+  <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+  </marker>
+  <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#4F46E5"/>
+  </marker>
+  <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#D97706"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#DC2626"/>
+  </marker>
+</defs>
+<rect width="1600" height="1040" fill="#F3F6FB"/>
+<rect x="24" y="20" width="1552" height="74" rx="12" fill="url(#hdrGrad)" filter="url(#cardShadow)"/>
+<rect x="1435.41" y="41" width="118.59" height="32" rx="16" fill="#10B981" fill-opacity="0.22" stroke="#10B981" stroke-width="1.2"/>
+<text x="1494.71" y="61.5" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">云原生多活架构</text>
+<rect x="1336.38" y="41" width="89.03" height="32" rx="16" fill="#0EA5E9" fill-opacity="0.22" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="1380.9" y="61.5" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">4 横 + 1 纵</text>
+<rect x="1235.45" y="41" width="90.93" height="32" rx="16" fill="#3B82F6" fill-opacity="0.22" stroke="#3B82F6" stroke-width="1.2"/>
+<text x="1280.92" y="61.5" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">9 大业务域</text>
+<text x="48" y="54" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700">星云企业级云原生平台 · 总体系统架构图</text>
+<text x="48" y="79" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13">4 横分层（多端触点 / 核心业务中台 / 云原生与 AI 底座 / 开放网关总线）+ 1 纵贯穿（统一运维与安全保障）</text>
+<rect x="24" y="108" width="319.5" height="52" rx="8" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="24" y="108" width="6" height="52" rx="3" fill="#2563EB"/>
+<text x="42" y="130" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">个人终端用户</text>
+<text x="42" y="149" fill="#52637A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Web / 移动 App / 小程序 / H5</text>
+<line x1="183.75" y1="160" x2="183.75" y2="175" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrNavy)"/>
+<rect x="355.5" y="108" width="319.5" height="52" rx="8" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="355.5" y="108" width="6" height="52" rx="3" fill="#0284C7"/>
+<text x="373.5" y="130" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">内部运营与客服</text>
+<text x="373.5" y="149" fill="#52637A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">运营工作台 / 经营大屏 / 智能工单</text>
+<line x1="515.25" y1="160" x2="515.25" y2="175" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrNavy)"/>
+<rect x="687" y="108" width="319.5" height="52" rx="8" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="687" y="108" width="6" height="52" rx="3" fill="#0D9488"/>
+<text x="705" y="130" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">合作伙伴与供应商</text>
+<text x="705" y="149" fill="#52637A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">多租户门户 / 商品同步 / 对账结算</text>
+<line x1="846.75" y1="160" x2="846.75" y2="175" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrNavy)"/>
+<rect x="1018.5" y="108" width="319.5" height="52" rx="8" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="1018.5" y="108" width="6" height="52" rx="3" fill="#6366F1"/>
+<text x="1036.5" y="130" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">外部企业生态</text>
+<text x="1036.5" y="149" fill="#52637A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">OpenAPI / Webhook / 第三方集成</text>
+<line x1="1178.25" y1="160" x2="1178.25" y2="175" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrNavy)"/>
+<rect x="1352" y="108" width="224" height="52" rx="8" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="1352" y="108" width="6" height="52" rx="3" fill="#334155"/>
+<text x="1370" y="130" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">SRE 与安全团队</text>
+<text x="1370" y="149" fill="#52637A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">可观测性 / 容灾演练 / 合规审计</text>
+<line x1="1464" y1="160" x2="1464" y2="175" stroke="#334155" stroke-width="1.5" marker-end="url(#arrNavy)"/>
+<rect x="24" y="178" width="1314" height="124" rx="10" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="34" y="188" width="114" height="104" rx="8" fill="url(#layerGrad)"/>
+<text x="91" y="225" fill="#93C5FD" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">LAYER 01</text>
+<text x="91" y="247" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" text-anchor="middle">应用展现层</text>
+<text x="91" y="266" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" text-anchor="middle">多端触点与门户</text>
+<rect x="160" y="188" width="512.72" height="104" rx="8" fill="#F8FBFF" stroke="#D3E0F0" stroke-width="1"/>
+<text x="172" y="209" fill="#1B365D" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">多端消费者触点（D01）</text>
+<rect x="172" y="219" width="157.57" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="250.79" y="237.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Web 旗舰门户</text>
+<rect x="337.57" y="219" width="157.57" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="416.36" y="237.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">iOS / Android App</text>
+<rect x="503.14" y="219" width="157.57" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="581.93" y="237.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">轻量小程序矩阵</text>
+<rect x="172" y="255" width="157.57" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="250.79" y="273.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">嵌入式 SDK 触点</text>
+<rect x="337.57" y="255" width="157.57" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="416.36" y="273.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">多语言国际站</text>
+<rect x="684.72" y="188" width="336.47" height="104" rx="8" fill="#F8FBFF" stroke="#D3E0F0" stroke-width="1"/>
+<text x="696.72" y="209" fill="#1B365D" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">交互体验与搭建前台（D02）</text>
+<rect x="696.72" y="219" width="152.24" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="772.83" y="237.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">动态专题页</text>
+<rect x="856.95" y="219" width="152.24" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="933.07" y="237.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">低代码活动页</text>
+<rect x="696.72" y="255" width="152.24" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="772.83" y="273.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">智能导览面板</text>
+<rect x="856.95" y="255" width="152.24" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="933.07" y="273.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">行业模板中心</text>
+<rect x="1033.19" y="188" width="294.81" height="104" rx="8" fill="#F8FBFF" stroke="#D3E0F0" stroke-width="1"/>
+<text x="1045.19" y="209" fill="#1B365D" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">企业管理门户（D06 / D04）</text>
+<rect x="1045.19" y="219" width="131.41" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1110.89" y="237.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">统一运营工作台</text>
+<rect x="1184.59" y="219" width="131.41" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1250.3" y="237.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">实时决策大屏</text>
+<rect x="1045.19" y="255" width="131.41" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1110.89" y="273.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">合作伙伴控制台</text>
+<rect x="24" y="316" width="1314" height="332" rx="10" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="34" y="326" width="114" height="312" rx="8" fill="url(#layerGrad)"/>
+<text x="91" y="457" fill="#93C5FD" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">LAYER 02</text>
+<text x="91" y="479" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" text-anchor="middle">核心业务</text>
+<text x="91" y="499" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" text-anchor="middle">服务层</text>
+<text x="91" y="518" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" text-anchor="middle">6 大核心领域中台</text>
+<rect x="160" y="326" width="381.33" height="152" rx="8" fill="#F9FBFE" stroke="#D3E0F0" stroke-width="1"/>
+<rect x="160" y="326" width="381.33" height="4" rx="2" fill="#1D4ED8"/>
+<rect x="170" y="338" width="36" height="20" rx="4" fill="#1D4ED8"/>
+<text x="188" y="352" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" text-anchor="middle">D01</text>
+<text x="213" y="353" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700">核心交易与订单服务</text>
+<text x="170" y="373" fill="#52637A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">交易闭环：账户 / 商品目录 / 购物车 / 订单 / 混合支付</text>
+<rect x="170" y="384" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="258.83" y="399.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">多币种结算</text>
+<rect x="353.67" y="384" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="442.5" y="399.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">订阅计费引擎</text>
+<rect x="170" y="414" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="258.83" y="429.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">组合定价中心</text>
+<rect x="353.67" y="414" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="442.5" y="429.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">账户与会员域</text>
+<rect x="170" y="444" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="258.83" y="459.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">订单状态机</text>
+<rect x="353.67" y="444" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="442.5" y="459.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">履约调度域</text>
+<rect x="553.33" y="326" width="381.33" height="152" rx="8" fill="#F9FBFE" stroke="#D3E0F0" stroke-width="1"/>
+<rect x="553.33" y="326" width="381.33" height="4" rx="2" fill="#0284C7"/>
+<rect x="563.33" y="338" width="36" height="20" rx="4" fill="#0284C7"/>
+<text x="581.33" y="352" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" text-anchor="middle">D02</text>
+<text x="606.33" y="353" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700">增长与营销引擎</text>
+<text x="563.33" y="373" fill="#52637A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">低代码活动编排：自动化触达与多渠道促活工具</text>
+<rect x="563.33" y="384" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="652.17" y="399.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">场景化促活组件</text>
+<rect x="747" y="384" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="835.83" y="399.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">自动化工作流</text>
+<rect x="563.33" y="414" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="652.17" y="429.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">投放归因看板</text>
+<rect x="747" y="414" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="835.83" y="429.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">可视化页面搭建</text>
+<rect x="563.33" y="444" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="652.17" y="459.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">行业营销套件</text>
+<rect x="747" y="444" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="835.83" y="459.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">优惠规则中心</text>
+<rect x="946.67" y="326" width="381.33" height="152" rx="8" fill="#F9FBFE" stroke="#D3E0F0" stroke-width="1"/>
+<rect x="946.67" y="326" width="381.33" height="4" rx="2" fill="#0D9488"/>
+<rect x="956.67" y="338" width="36" height="20" rx="4" fill="#0D9488"/>
+<text x="974.67" y="352" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" text-anchor="middle">D03</text>
+<text x="999.67" y="353" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700">数据智能与推荐服务</text>
+<text x="956.67" y="373" fill="#52637A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">数据智能中台：实时特征、个性化推荐与智能风控</text>
+<rect x="956.67" y="384" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1045.5" y="399.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">多路召回引擎</text>
+<rect x="1140.33" y="384" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1229.17" y="399.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">全景客户画像</text>
+<rect x="956.67" y="414" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1045.5" y="429.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">商品知识图谱</text>
+<rect x="1140.33" y="414" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1229.17" y="429.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">实时标签中心</text>
+<rect x="956.67" y="444" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1045.5" y="459.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">异常流量监控</text>
+<rect x="1140.33" y="444" width="177.67" height="24" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1229.17" y="459.84" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">模型智能反作弊</text>
+<rect x="160" y="490" width="381.33" height="148" rx="8" fill="#F9FBFE" stroke="#D3E0F0" stroke-width="1"/>
+<rect x="160" y="490" width="381.33" height="4" rx="2" fill="#0F766E"/>
+<rect x="170" y="502" width="36" height="20" rx="4" fill="#0F766E"/>
+<text x="188" y="516" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" text-anchor="middle">D04</text>
+<text x="213" y="517" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700">合作伙伴与供应服务</text>
+<text x="170" y="537" fill="#52637A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">全生命周期管理：入驻审批 / 库存同步 / 清分评分</text>
+<rect x="170" y="548" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="258.83" y="563.4" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">多租户开放接入</text>
+<rect x="353.67" y="548" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="442.5" y="563.4" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">商品模型标准化</text>
+<rect x="170" y="577.33" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="258.83" y="592.73" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">联合投放管理</text>
+<rect x="353.67" y="577.33" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="442.5" y="592.73" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">自动对账结算</text>
+<rect x="170" y="606.67" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="258.83" y="622.07" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">经营分析报表</text>
+<rect x="353.67" y="606.67" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="442.5" y="622.07" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">履约信用评分</text>
+<rect x="553.33" y="490" width="381.33" height="148" rx="8" fill="#F9FBFE" stroke="#D3E0F0" stroke-width="1"/>
+<rect x="553.33" y="490" width="381.33" height="4" rx="2" fill="#4F46E5"/>
+<rect x="563.33" y="502" width="36" height="20" rx="4" fill="#4F46E5"/>
+<text x="581.33" y="516" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" text-anchor="middle">D05</text>
+<text x="606.33" y="517" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700">智能客服与诊断服务</text>
+<text x="563.33" y="537" fill="#52637A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">智能排障闭环：AI 辅助应答、工单自动化与策略仲裁</text>
+<rect x="563.33" y="548" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="652.17" y="563.4" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">全渠道工单中心</text>
+<rect x="747" y="548" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="835.83" y="563.4" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">智能路由与分派</text>
+<rect x="563.33" y="577.33" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="652.17" y="592.73" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">全链路诊断工具</text>
+<rect x="747" y="577.33" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="835.83" y="592.73" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">自动赔付策略</text>
+<rect x="563.33" y="606.67" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="652.17" y="622.07" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">动态仲裁规则库</text>
+<rect x="946.67" y="490" width="381.33" height="148" rx="8" fill="#F9FBFE" stroke="#D3E0F0" stroke-width="1"/>
+<rect x="946.67" y="490" width="381.33" height="4" rx="2" fill="#2563EB"/>
+<rect x="956.67" y="502" width="36" height="20" rx="4" fill="#2563EB"/>
+<text x="974.67" y="516" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" text-anchor="middle">D06</text>
+<text x="999.67" y="517" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700">经营分析与配置服务</text>
+<text x="956.67" y="537" fill="#52637A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">统一配置与风控：全局参数、多维指标与审计留痕</text>
+<rect x="956.67" y="548" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1045.5" y="563.4" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">业务规则配置中心</text>
+<rect x="1140.33" y="548" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1229.17" y="563.4" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">审批与操作留痕</text>
+<rect x="956.67" y="577.33" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1045.5" y="592.73" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">实时指标统计分析</text>
+<rect x="1140.33" y="577.33" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1229.17" y="592.73" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">多维自助导出</text>
+<rect x="956.67" y="606.67" width="177.67" height="23.33" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1045.5" y="622.07" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle">业务风控策略台</text>
+<rect x="24" y="662" width="1314" height="124" rx="10" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="34" y="672" width="114" height="104" rx="8" fill="url(#layerGrad)"/>
+<text x="91" y="699" fill="#93C5FD" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">LAYER 03</text>
+<text x="91" y="721" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" text-anchor="middle">云原生与</text>
+<text x="91" y="741" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" text-anchor="middle">AI 底座层</text>
+<text x="91" y="760" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" text-anchor="middle">D07 · 技术中台</text>
+<rect x="160" y="672" width="479.64" height="104" rx="8" fill="#F8FBFF" stroke="#D3E0F0" stroke-width="1"/>
+<text x="172" y="693" fill="#1B365D" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">D07-1 标准化公共组件仓库</text>
+<rect x="172" y="703" width="146.55" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="245.27" y="721.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">UI 设计组件</text>
+<rect x="326.55" y="703" width="146.55" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="399.82" y="721.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">埋点采集 SDK</text>
+<rect x="481.09" y="703" width="146.55" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="554.36" y="721.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">统一认证 SSO</text>
+<rect x="172" y="739" width="146.55" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="245.27" y="757.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">客群圈选引擎</text>
+<rect x="326.55" y="739" width="146.55" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="399.82" y="757.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">消息通知中心</text>
+<rect x="481.09" y="739" width="146.55" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="554.36" y="757.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">原子风控组件</text>
+<rect x="651.64" y="672" width="340.28" height="104" rx="8" fill="#F8FBFF" stroke="#D3E0F0" stroke-width="1"/>
+<text x="663.64" y="693" fill="#1B365D" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">D07-2 AI 智能体与模型编排底座</text>
+<rect x="663.64" y="703" width="316.28" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="821.78" y="721.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">多模态智能助手（导览/问答）</text>
+<rect x="663.64" y="739" width="316.28" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="821.78" y="757.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">大模型路由与 RAG 编排引擎</text>
+<rect x="1003.92" y="672" width="324.08" height="104" rx="8" fill="#F8FBFF" stroke="#D3E0F0" stroke-width="1"/>
+<text x="1015.92" y="693" fill="#1B365D" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">D07-3 高并发弹性通路保障</text>
+<rect x="1015.92" y="703" width="300.08" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1165.96" y="721.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">异步削峰队列与流量调度</text>
+<rect x="1015.92" y="739" width="300.08" height="28" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1165.96" y="757.48" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">分布式幂等锁与失败自动补偿</text>
+<rect x="24" y="800" width="1314" height="116" rx="10" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="34" y="810" width="114" height="96" rx="8" fill="url(#layerGrad)"/>
+<text x="91" y="833" fill="#93C5FD" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">LAYER 04</text>
+<text x="91" y="855" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" text-anchor="middle">开放网关</text>
+<text x="91" y="875" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700" text-anchor="middle">总线层</text>
+<text x="91" y="894" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" text-anchor="middle">D08 · 开放集成</text>
+<rect x="160" y="810" width="776.98" height="96" rx="8" fill="#F8FBFF" stroke="#D3E0F0" stroke-width="1"/>
+<text x="172" y="831" fill="#1B365D" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">D08-1 网关基础治理与流量管控（8 大核心能力）</text>
+<rect x="172" y="841" width="182.25" height="25" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="263.12" y="857.5" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">统一鉴权</text>
+<rect x="362.25" y="841" width="182.25" height="25" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="453.37" y="857.5" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">服务编排</text>
+<rect x="552.49" y="841" width="182.25" height="25" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="643.61" y="857.5" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">协议转换</text>
+<rect x="742.74" y="841" width="182.25" height="25" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="833.86" y="857.5" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">限流熔断</text>
+<rect x="172" y="870" width="182.25" height="25" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="263.12" y="886.5" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">灰度发布</text>
+<rect x="362.25" y="870" width="182.25" height="25" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="453.37" y="886.5" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">接口封装</text>
+<rect x="552.49" y="870" width="182.25" height="25" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="643.61" y="886.5" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">在线调试</text>
+<rect x="742.74" y="870" width="182.25" height="25" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="833.86" y="886.5" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">异常告警</text>
+<rect x="948.98" y="810" width="379.02" height="96" rx="8" fill="#F8FBFF" stroke="#D3E0F0" stroke-width="1"/>
+<text x="960.98" y="831" fill="#1B365D" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700">D08-2 业务能力开放平台</text>
+<rect x="960.98" y="841" width="355.02" height="25" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1138.49" y="857.5" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">对内标准原子服务目录</text>
+<rect x="960.98" y="870" width="355.02" height="25" rx="5" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1138.49" y="886.5" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">对外生态 OpenAPI 与 Webhook</text>
+<rect x="1352" y="178" width="224" height="738" rx="10" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="1362" y="188" width="204" height="74" rx="8" fill="url(#opsGrad)"/>
+<text x="1464" y="210" fill="#93C5FD" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" text-anchor="middle">纵向贯穿 · D09</text>
+<text x="1464" y="233" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="700" text-anchor="middle">统一运维与安全</text>
+<text x="1464" y="252" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" text-anchor="middle">全栈可观测与高可用保障</text>
+<rect x="1362" y="274" width="204" height="204" rx="8" fill="#F8FBFF" stroke="#D3E0F0" stroke-width="1"/>
+<text x="1372" y="298" fill="#1B365D" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700">D09-1 监控、巡检与可观测</text>
+<line x1="1372" y1="308" x2="1556" y2="308" stroke="#DCE4EF" stroke-width="1" stroke-dasharray="3 2"/>
+<rect x="1372" y="328.5" width="184" height="36" rx="6" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1464" y="352.26" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">链路追踪（APM/OTel）</text>
+<rect x="1372" y="375" width="184" height="36" rx="6" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1464" y="398.76" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">态势拓扑大屏</text>
+<rect x="1372" y="421.5" width="184" height="36" rx="6" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1464" y="445.26" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">自动化巡检与拨测</text>
+<rect x="1362" y="488" width="204" height="150.32" rx="8" fill="#F8FBFF" stroke="#D3E0F0" stroke-width="1"/>
+<text x="1372" y="512" fill="#1B365D" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700">D09-2 高可用、容灾与自愈</text>
+<line x1="1372" y1="522" x2="1556" y2="522" stroke="#DCE4EF" stroke-width="1" stroke-dasharray="3 2"/>
+<rect x="1372" y="540.11" width="184" height="36" rx="6" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1464" y="563.87" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">多活容灾切换方案</text>
+<rect x="1372" y="584.21" width="184" height="36" rx="6" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1464" y="607.97" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">故障自动愈合引擎</text>
+<rect x="1362" y="648.32" width="204" height="257.68" rx="8" fill="#F8FBFF" stroke="#D3E0F0" stroke-width="1"/>
+<text x="1372" y="672.32" fill="#1B365D" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700">D09-3 权限与零信任安全</text>
+<line x1="1372" y1="682.32" x2="1556" y2="682.32" stroke="#DCE4EF" stroke-width="1" stroke-dasharray="3 2"/>
+<rect x="1372" y="704.25" width="184" height="36" rx="6" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1464" y="728.01" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">全周期身份治理</text>
+<rect x="1372" y="752.19" width="184" height="36" rx="6" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1464" y="775.95" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">细粒度 RBAC / ABAC</text>
+<rect x="1372" y="800.13" width="184" height="36" rx="6" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1464" y="823.89" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">数据加密与合规审计</text>
+<rect x="1372" y="848.06" width="184" height="36" rx="6" fill="#EEF4FB" stroke="#C7D7EE" stroke-width="1"/>
+<text x="1464" y="871.82" fill="#1E3A5F" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" text-anchor="middle">平台级安全风控联动</text>
+<rect x="24" y="930" width="1552" height="72" rx="10" fill="#1E293B" filter="url(#cardShadow)"/>
+<text x="44" y="957" fill="#93C5FD" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700">底层云原生基础设施与外部生态对接</text>
+<text x="44" y="982" fill="#E2E8F0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Kubernetes 容器集群 · 分布式关系库 / Redis 缓存 / Kafka 事件流 · 支付清算网关 · 第三方身份认证与云存储服务</text>
+</svg>
