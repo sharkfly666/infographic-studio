@@ -32,6 +32,80 @@ Built on a frozen corporate design system (`executive-navy`), a pure Python 3 pr
 
 ---
 
+## Showcase Gallery (`examples/output/`)
+
+All 13 diagrams below are generated directly from [`examples/showcase_suite.py`](./examples/showcase_suite.py) sharing a single `SeriesRegistry` and verified with `render_and_verify.py --strict`.
+
+| # | Archetype | Vector Source |
+| :---: | :--- | :--- |
+| 01 | [Layered System Architecture (Pure Structural Default)](#01--layered-system-architecture) | [SVG](./examples/output/01_system_architecture.svg) |
+| 02 | [Data & Resource Allocation Dashboard](#02--data--resource-allocation-dashboard) | [SVG](./examples/output/02_resource_dashboard.svg) |
+| 03 | [Phased Delivery Roadmap & As-Is / To-Be Evolution](#03--phased-delivery-roadmap--evolution) | [SVG](./examples/output/03_delivery_roadmap.svg) |
+| 04 | [Multi-Zone AI & Data Pipeline Topology](#04--multi-zone-ai--data-pipeline-topology) | [SVG](./examples/output/04_ai_pipeline_topology.svg) |
+| 05 | [UML / System Interaction Sequence Diagram](#05--interaction-sequence-diagram) | [SVG](./examples/output/05_sequence_diagram.svg) |
+| 06 | [Conditional Branching Decision Flowchart](#06--conditional-decision-flowchart) | [SVG](./examples/output/06_decision_flowchart.svg) |
+| 07 | [BPMN Cross-Lane Collaborative Swimlane](#07--bpmn-cross-lane-swimlane) | [SVG](./examples/output/07_cross_swimlane_bpmn.svg) |
+| 08 | [Left-to-Right Capability WBS Mindmap (`LR`)](#08--capability-wbs-mindmap-lr) | [SVG](./examples/output/08_wbs_capability_tree.svg) |
+| 09 | [1680px Full Module Catalog Matrix (Pure Structural)](#09--full-module-catalog-matrix) | [SVG](./examples/output/09_module_catalog_matrix.svg) |
+| 10 | [Executive Scope Panorama & Stacked Bar Chart](#10--executive-scope-panorama) | [SVG](./examples/output/10_executive_panorama.svg) |
+| 11 | [End-to-End Business Swimlanes & Governance Stack](#11--business-swimlanes--governance) | [SVG](./examples/output/11_swimlane_governance.svg) |
+| 12 | [Top-Down Organization & Delivery Team Tree (`TB`)](#12--organization--team-tree-tb) | [SVG](./examples/output/12_org_wbs_tree_tb.svg) |
+| 13 | [Multi-Scheme Comparison & Hybrid Executive One-Pager](#13--multi-scheme-comparison--hybrid-one-pager) | [SVG](./examples/output/13_comparison_hybrid_onepager.svg) |
+
+### 01 · Layered System Architecture
+*Pure structural default (`4 Horizontal Layers + 1 Cross-Cutting Vertical Pillar + Dark Infra Bar`, zero unsolicited status tags).*
+![01 Layered System Architecture](./examples/output/01_system_architecture.png)
+
+### 02 · Data & Resource Allocation Dashboard
+*KPI strip + ranked horizontal bars + donut proportion chart + full-width breakdown table with inline heatbars.*
+![02 Data & Resource Allocation Dashboard](./examples/output/02_resource_dashboard.png)
+
+### 03 · Phased Delivery Roadmap & Evolution
+*4-quarter multi-track Gantt roadmap with milestone diamonds + `As-Is → To-Be` transformation bridge.*
+![03 Phased Delivery Roadmap & Evolution](./examples/output/03_delivery_roadmap.png)
+
+### 04 · Multi-Zone AI & Data Pipeline Topology
+*4 network trust zones + geometric icon nodes + labeled Bezier/straight connectors + 4-layer safety guardrails + SLA redlines.*
+![04 Multi-Zone AI & Data Pipeline Topology](./examples/output/04_ai_pipeline_topology.png)
+
+### 05 · Interaction Sequence Diagram
+*Mirrored participants, lifelines, activation bars, numbered sync/async/return messages, self-call loop, `ALT` fragment with `else` divider, and right-side SLA notes.*
+![05 Interaction Sequence Diagram](./examples/output/05_sequence_diagram.png)
+
+### 06 · Conditional Decision Flowchart
+*Start/end stadium capsules, subprocess & process cards, decision diamonds, orthogonal routing, semantic branch pills, and dashed retry loop.*
+![06 Conditional Decision Flowchart](./examples/output/06_decision_flowchart.png)
+
+### 07 · BPMN Cross-Lane Swimlane
+*4 role swimlanes × 5 process phases with vertical cross-lane handoff arrows and in-lane decision routing.*
+![07 BPMN Cross-Lane Swimlane](./examples/output/07_cross_swimlane_bpmn.png)
+
+### 08 · Capability WBS Mindmap (`LR`)
+*Left-to-right auto-balanced capability tree (`orientation="LR"`) with smooth Bezier branches in pure structural default mode.*
+![08 Capability WBS Mindmap LR](./examples/output/08_wbs_capability_tree.png)
+
+### 09 · Full Module Catalog Matrix
+*1680px weighted 3×3 domain grid (`draw_domain_card`) with auto-equalized row heights and natural flow-wrapped pills.*
+![09 Full Module Catalog Matrix](./examples/output/09_module_catalog_matrix.png)
+
+### 10 · Executive Scope Panorama
+*5-KPI summary strip + 3 equal-height gradient-header checklists + 9-domain stacked bar distribution chart.*
+![10 Executive Scope Panorama](./examples/output/10_executive_panorama.png)
+
+### 11 · Business Swimlanes & Governance
+*3 end-to-end horizontal value streams + 4-layer defense-in-depth stack + 5 domain boundary rulings.*
+![11 Business Swimlanes & Governance](./examples/output/11_swimlane_governance.png)
+
+### 12 · Organization & Team Tree (`TB`)
+*Top-down orthogonal bracket tree (`orientation="TB"`) combined with a 4-KPI engineering efficiency strip.*
+![12 Organization & Team Tree TB](./examples/output/12_org_wbs_tree_tb.png)
+
+### 13 · Multi-Scheme Comparison & Hybrid One-Pager
+*Decision KPI strip + multi-option scoring matrix with heatbars + 3-year TCO donut chart + ARB landing guardrails.*
+![13 Multi-Scheme Comparison & Hybrid One-Pager](./examples/output/13_comparison_hybrid_onepager.png)
+
+---
+
 ## Directory Structure
 
 ```text
@@ -57,26 +131,6 @@ infographic-studio/
     ├── showcase_suite.py         # Runnable 13-diagram complete archetype showcase generator
     └── output/                   # Pre-rendered full gallery (01–13 SVGs + 2x Retina PNGs)
 ```
-
----
-
-## Included Showcase Gallery (`examples/output/`)
-
-| # | File | Archetype Covered |
-|---|---|---|
-| 01 | `01_system_architecture` | Layered Architecture (Pure Structural Default, 4H + 1V + Dark Footer) |
-| 02 | `02_resource_dashboard` | Data & Resource Dashboard (KPI + Horizontal Bar + Donut + Heatbar Table) |
-| 03 | `03_delivery_roadmap` | Phased Delivery Roadmap (Gantt + Milestones) + `As-Is → To-Be` Evolution |
-| 04 | `04_ai_pipeline_topology` | Multi-Zone System Topology + 4-Layer Safety Guardrails + SLA Redlines |
-| 05 | `05_sequence_diagram` | UML / System Interaction Sequence Diagram (`ALT` + Self-Call + SLA Notes) |
-| 06 | `06_decision_flowchart` | Conditional Branching Flowchart (Diamonds + Semantic Pills + Retry Loop) |
-| 07 | `07_cross_swimlane_bpmn` | BPMN Cross-Lane Swimlane Flowchart (Role Lanes × Phase Columns) |
-| 08 | `08_wbs_capability_tree` | Left-to-Right Capability WBS / Mindmap Tree (`orientation="LR"`, Pure Structural) |
-| 09 | `09_module_catalog_matrix` | 1680px Weighted 3×3 Module / Capability Matrix (`draw_domain_card`, Pure Structural) |
-| 10 | `10_executive_panorama` | Executive Panorama (KPI Strip + 3 Gradient Columns + Stacked Bar Chart) |
-| 11 | `11_swimlane_governance` | End-to-End Business Swimlanes + Defense-in-Depth Stack + Boundary Rulings |
-| 12 | `12_org_wbs_tree_tb` | Top-Down Organization & Delivery Team Tree (`orientation="TB"`) + KPI Strip |
-| 13 | `13_comparison_hybrid_onepager` | Multi-Scheme Comparison Matrix + TCO Donut + ARB Rulings (Hybrid One-Pager) |
 
 ---
 

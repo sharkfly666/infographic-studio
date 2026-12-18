@@ -39,6 +39,80 @@
 
 ---
 
+## 13 图全原型示范画廊（`examples/output/`）
+
+以下全部 13 张高清示例图均由 [`examples/showcase_suite.py`](./examples/showcase_suite.py) 共享同一份 `SeriesRegistry` 一键生成，并全部通过 `render_and_verify.py --strict` 严格质检：
+
+| 序号 | 示范图型 | 矢量源文件 |
+| :---: | :--- | :--- |
+| 01 | [分层系统架构图（纯净结构默认）](#01--分层系统架构图) | [SVG](./examples/output/01_system_architecture.svg) |
+| 02 | [研发投入与资源规划看板](#02--研发投入与资源规划看板) | [SVG](./examples/output/02_resource_dashboard.svg) |
+| 03 | [四阶段演进路线图与升级对比](#03--四阶段演进路线图与升级对比) | [SVG](./examples/output/03_delivery_roadmap.svg) |
+| 04 | [AI 编排底座与高并发数据拓扑](#04--ai-编排底座与高并发数据拓扑) | [SVG](./examples/output/04_ai_pipeline_topology.svg) |
+| 05 | [分布式订单支付交互时序图](#05--分布式订单支付交互时序图) | [SVG](./examples/output/05_sequence_diagram.svg) |
+| 06 | [条件分支与自动化发布决策流程图](#06--条件分支与自动化发布决策流程图) | [SVG](./examples/output/06_decision_flowchart.svg) |
+| 07 | [BPMN 跨部门工单协同泳道图](#07--bpmn-跨部门工单协同泳道图) | [SVG](./examples/output/07_cross_swimlane_bpmn.svg) |
+| 08 | [横向产品能力拆解脑图 / WBS（LR）](#08--横向产品能力拆解脑图lr) | [SVG](./examples/output/08_wbs_capability_tree.svg) |
+| 09 | [1680px 全量系统模块全景矩阵](#09--全量系统模块全景矩阵) | [SVG](./examples/output/09_module_catalog_matrix.svg) |
+| 10 | [年度重点能力规划全景与堆叠分布](#10--年度重点能力规划全景与堆叠分布) | [SVG](./examples/output/10_executive_panorama.svg) |
+| 11 | [端到端业务协同泳道与风控治理](#11--端到端业务协同泳道与风控治理) | [SVG](./examples/output/11_swimlane_governance.svg) |
+| 12 | [纵向研发组织架构与敏捷团队树（TB）](#12--纵向研发组织架构与敏捷团队树tb) | [SVG](./examples/output/12_org_wbs_tree_tb.svg) |
+| 13 | [云原生方案多维对比与决策一页纸](#13--云原生方案多维对比与决策一页纸) | [SVG](./examples/output/13_comparison_hybrid_onepager.svg) |
+
+### 01 · 分层系统架构图
+*纯净结构默认模式（4 横分层 + 1 纵贯穿安全运维柱 + 深色底座栏，无多余状态标签噪音）。*
+![01 分层系统架构图](./examples/output/01_system_architecture.png)
+
+### 02 · 研发投入与资源规划看板
+*顶部 5 项 KPI 指标 + 业务域水平排行条 + 优先级环形占比图 + 内嵌热力条评估明细表。*
+![02 研发投入与资源规划看板](./examples/output/02_resource_dashboard.png)
+
+### 03 · 四阶段演进路线图与升级对比
+*四季度 5 泳道并行甘特路线图（含里程碑菱形）+ 改造前后（`As-Is → To-Be`）跃迁对比面板。*
+![03 四阶段演进路线图与升级对比](./examples/output/03_delivery_roadmap.png)
+
+### 04 · AI 编排底座与高并发数据拓扑
+*4 大逻辑网络域 + 矢量图标节点 + 带标签贝塞尔/直线连线 + 四层安全护栏 + SLA 验收红线。*
+![04 AI 编排底座与高并发数据拓扑](./examples/output/04_ai_pipeline_topology.png)
+
+### 05 · 分布式订单支付交互时序图
+*顶底镜像参与者、虚线生命线、激活条、带序号的同步/异步/返回箭头、自校验环、`ALT` 分支框与右侧 SLA 注释。*
+![05 分布式订单支付交互时序图](./examples/output/05_sequence_diagram.png)
+
+### 06 · 条件分支与自动化发布决策流程图
+*起止胶囊、子流程/处理卡、双层菱形判断门禁、正交路由、语义色分支标签与虚线退回重提环。*
+![06 条件分支与自动化发布决策流程图](./examples/output/06_decision_flowchart.png)
+
+### 07 · BPMN 跨部门工单协同泳道图
+*4 大协同角色横向泳道 × 5 个处理阶段，支持跨泳道垂直责任交接与泳道内菱形策略判定。*
+![07 BPMN 跨部门工单协同泳道图](./examples/output/07_cross_swimlane_bpmn.png)
+
+### 08 · 横向产品能力拆解脑图（LR）
+*横向自动平衡树（`orientation="LR"`），平滑贝塞尔支柱色带，默认纯净结构风格。*
+![08 横向产品能力拆解脑图 LR](./examples/output/08_wbs_capability_tree.png)
+
+### 09 · 全量系统模块全景矩阵
+*1680px 加权 3×3 领域卡片网格（`draw_domain_card`），同行自动等高、流式胶囊自适应换行。*
+![09 全量系统模块全景矩阵](./examples/output/09_module_catalog_matrix.png)
+
+### 10 · 年度重点能力规划全景与堆叠分布
+*5 项 KPI 汇总 + 三列等高渐变头优先级清单 + 9 大业务域堆叠柱状分布图。*
+![10 年度重点能力规划全景与堆叠分布](./examples/output/10_executive_panorama.png)
+
+### 11 · 端到端业务协同泳道与风控治理
+*3 条端到端横向业务价值流泳道 + 四层纵深风控分工栈 + 5 项领域边界裁决速查。*
+![11 端到端业务协同泳道与风控治理](./examples/output/11_swimlane_governance.png)
+
+### 12 · 纵向研发组织架构与敏捷团队树（TB）
+*纵向正交折线组织树（`orientation="TB"`）+ 底部 4 项研发效能 KPI 自由混排。*
+![12 纵向研发组织架构与敏捷团队树 TB](./examples/output/12_org_wbs_tree_tb.png)
+
+### 13 · 云原生方案多维对比与决策一页纸
+*混合画布（Hybrid One-Pager）：推荐结论 KPI + 多方案量化评分矩阵 + 3 年 TCO 环形图 + ARB 落地护栏。*
+![13 云原生方案多维对比与决策一页纸](./examples/output/13_comparison_hybrid_onepager.png)
+
+---
+
 ## 目录结构
 
 ```text
@@ -64,26 +138,6 @@ infographic-studio/
     ├── showcase_suite.py         # 可一键运行的 13 图全原型示范生成脚本
     └── output/                   # 预渲染全套示范画廊（01–13 SVG + 2× Retina PNG）
 ```
-
----
-
-## 内置 13 图全原型示范画廊（`examples/output/`）
-
-| 序号 | 示范图 | 覆盖原型与核心能力 |
-| :---: | :--- | :--- |
-| 01 | [01_system_architecture.png](./examples/output/01_system_architecture.png) | 分层系统架构图（纯净结构默认，4 横 + 1 纵 + 深色底座） |
-| 02 | [02_resource_dashboard.png](./examples/output/02_resource_dashboard.png) | 研发投入与资源规划看板（KPI + 水平排行 + 环形图 + 内嵌热力条表） |
-| 03 | [03_delivery_roadmap.png](./examples/output/03_delivery_roadmap.png) | 四阶段演进路线图（甘特条 + 里程碑菱形）+ 现状/目标升级对比 |
-| 04 | [04_ai_pipeline_topology.png](./examples/output/04_ai_pipeline_topology.png) | 多逻辑网络域 AI 与数据拓扑 + 四层安全护栏 + SLA 验收红线 |
-| 05 | [05_sequence_diagram.png](./examples/output/05_sequence_diagram.png) | UML / 分布式系统交互时序图（`ALT` 分支 + 自校验环 + 右侧 SLA 注释） |
-| 06 | [06_decision_flowchart.png](./examples/output/06_decision_flowchart.png) | 条件分支决策流程图（起止胶囊 + 菱形判断 + 语义分支 + 退回重试环） |
-| 07 | [07_cross_swimlane_bpmn.png](./examples/output/07_cross_swimlane_bpmn.png) | BPMN 跨角色协同泳道图（角色泳道 × 阶段列头 + 跨泳道垂直交接） |
-| 08 | [08_wbs_capability_tree.png](./examples/output/08_wbs_capability_tree.png) | 横向产品能力拆解脑图 / WBS（`orientation="LR"`，纯净结构默认） |
-| 09 | [09_module_catalog_matrix.png](./examples/output/09_module_catalog_matrix.png) | 1680px 全量模块全景目录矩阵（`draw_domain_card`，纯净结构默认） |
-| 10 | [10_executive_panorama.png](./examples/output/10_executive_panorama.png) | 重点能力规划全景图（KPI + 三列渐变头清单 + 堆叠柱状图） |
-| 11 | [11_swimlane_governance.png](./examples/output/11_swimlane_governance.png) | 端到端业务协同泳道 + 四层纵深风控分工 + 领域边界裁决速查 |
-| 12 | [12_org_wbs_tree_tb.png](./examples/output/12_org_wbs_tree_tb.png) | 纵向组织架构与敏捷团队树（`orientation="TB"`）+ 底部 KPI 混排 |
-| 13 | [13_comparison_hybrid_onepager.png](./examples/output/13_comparison_hybrid_onepager.png) | 多方案量化对比矩阵 + TCO 环形图 + ARB 裁决一页纸（Hybrid One-Pager） |
 
 ---
 
