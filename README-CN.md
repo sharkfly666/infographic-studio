@@ -10,7 +10,8 @@
 
 ## 核心特性
 
-- **100% 锁定设计系统（`scripts/design_tokens.py`）**：画布底色 `#F3F6FB`、深海蓝渐变主标题栏、微柔卡片阴影、中英文精准校准字号阶梯、冷色系企业结构域配色；**默认采用纯净结构化风格，语义色按需开启（严禁无故附带业务状态标签）**。
+- **100% 锁定设计系统（`scripts/design_tokens.py`）**：画布底色 `#F3F6FB`、深海蓝渐变主标题栏、微柔卡片阴影、中英文精准校准字号阶梯、**克制低饱和分层配色（`LAYER_THEMES`）与领域浅底配套（`DOMAIN_SURFACE_MAP`）**；不同架构层与领域模块视觉清晰区分且柔和不扎眼；**默认采用纯净结构化风格，语义色按需开启（严禁无故附带业务状态标签）**。
+- **内置纯矢量 C 端图标与 50+ 主流技术栈官方 Logo（`scripts/icon_library.py`）**：零外链、100% 离线矢量图标库——覆盖多端触点图标（`PC`、`Web`、`移动端 App`、`微信`、`微信小程序`、`H5`、`SDK`、`大屏` 等 36 款几何图标）及 50+ 官方技术栈品牌标识（`React`、`Vue`、`TypeScript`、`iOS`、`Android`、`HarmonyOS`、`NGINX`、`APISIX`、`Istio`、`Java`、`Spring`、`Go`、`Python`、`Kafka`、`Redis`、`PostgreSQL`、`MySQL`、`Milvus`、`Kubernetes`、`Docker`、`Prometheus`、`Grafana`、`PyTorch`、`LangChain` 等），彻底告别纯文字堆砌的单调古板感。
 - **跨图系列一致性锁（`SeriesRegistry`）**：通过共享 `series_registry.json` 将业务域/子系统编号绑定至固定色标，一套 5～10 张汇报图始终色标统一、口径一致。
 - **原生覆盖 14 大主流图谱原型 + 任意自由混排画布（`scripts/infographic_kit.py` + `scripts/diagram_engines.py`）**：
   1. **分层系统架构图**：顶部角色带 + N 横分层 + 纵向贯穿保障柱 + 深色底座栏
@@ -39,16 +40,16 @@
 
 ---
 
-## 13 图全原型示范画廊（`examples/output/`）
+## 14 图全原型示范画廊（`examples/output/`）
 
-以下全部 13 张高清示例图均由 [`examples/showcase_suite.py`](./examples/showcase_suite.py) 共享同一份 `SeriesRegistry` 一键生成，并全部通过 `render_and_verify.py --strict` 严格质检：
+以下全部 14 张高清示例图均由 [`examples/showcase_suite.py`](./examples/showcase_suite.py) 共享同一份 `SeriesRegistry` 一键生成，并全部通过 `render_and_verify.py --strict` 严格质检：
 
 | 序号 | 示范图型 | 矢量源文件 |
 | :---: | :--- | :--- |
-| 01 | [分层系统架构图（纯净结构默认）](#01--分层系统架构图) | [SVG](./examples/output/01_system_architecture.svg) |
+| 01 | [分层系统架构图（克制分层分域配色 + C端触点图标）](#01--分层系统架构图) | [SVG](./examples/output/01_system_architecture.svg) |
 | 02 | [研发投入与资源规划看板](#02--研发投入与资源规划看板) | [SVG](./examples/output/02_resource_dashboard.svg) |
 | 03 | [四阶段演进路线图与升级对比](#03--四阶段演进路线图与升级对比) | [SVG](./examples/output/03_delivery_roadmap.svg) |
-| 04 | [AI 编排底座与高并发数据拓扑](#04--ai-编排底座与高并发数据拓扑) | [SVG](./examples/output/04_ai_pipeline_topology.svg) |
+| 04 | [AI 编排底座与高并发数据拓扑（含技术栈官方 Logo）](#04--ai-编排底座与高并发数据拓扑) | [SVG](./examples/output/04_ai_pipeline_topology.svg) |
 | 05 | [分布式订单支付交互时序图](#05--分布式订单支付交互时序图) | [SVG](./examples/output/05_sequence_diagram.svg) |
 | 06 | [条件分支与自动化发布决策流程图](#06--条件分支与自动化发布决策流程图) | [SVG](./examples/output/06_decision_flowchart.svg) |
 | 07 | [BPMN 跨部门工单协同泳道图](#07--bpmn-跨部门工单协同泳道图) | [SVG](./examples/output/07_cross_swimlane_bpmn.svg) |
@@ -58,9 +59,10 @@
 | 11 | [端到端业务协同泳道与风控治理](#11--端到端业务协同泳道与风控治理) | [SVG](./examples/output/11_swimlane_governance.svg) |
 | 12 | [纵向研发组织架构与敏捷团队树（TB）](#12--纵向研发组织架构与敏捷团队树tb) | [SVG](./examples/output/12_org_wbs_tree_tb.svg) |
 | 13 | [云原生方案多维对比与决策一页纸](#13--云原生方案多维对比与决策一页纸) | [SVG](./examples/output/13_comparison_hybrid_onepager.svg) |
+| 14 | [全栈云原生技术架构图（35+ 官方技术栈 Logo）](#14--全栈云原生技术架构图) | [SVG](./examples/output/14_technical_architecture.svg) |
 
 ### 01 · 分层系统架构图
-*纯净结构默认模式（4 横分层 + 1 纵贯穿安全运维柱 + 深色底座栏，无多余状态标签噪音）。*
+*4 横克制分层配色（天蓝展现 / 宝蓝中台 / 靛蓝 AI / 青碧网关）+ 6 大业务域微浅底色区分 + C 端多端触点图标（PC、App、微信、小程序、H5、SDK）+ 纵贯深灰安全运维柱 + 底部官方技术底座栏。*
 ![01 分层系统架构图](./examples/output/01_system_architecture.png)
 
 ### 02 · 研发投入与资源规划看板
@@ -111,6 +113,10 @@
 *混合画布（Hybrid One-Pager）：推荐结论 KPI + 多方案量化评分矩阵 + 3 年 TCO 环形图 + ARB 落地护栏。*
 ![13 云原生方案多维对比与决策一页纸](./examples/output/13_comparison_hybrid_onepager.png)
 
+### 14 · 全栈云原生技术架构图
+*分层与计算域柔和色阶区分 + 35+ 主流技术栈纯矢量官方 Logo（`React`、`Vue`、`TypeScript`、`iOS`、`Android`、`HarmonyOS`、`微信`、`小程序`、`NGINX`、`APISIX`、`Istio`、`Java`、`Spring`、`Go`、`Python`、`PyTorch`、`Kafka`、`Redis`、`PostgreSQL`、`Milvus`、`Kubernetes`、`Docker`、`Prometheus`、`Grafana` 等）。*
+![14 全栈云原生技术架构图](./examples/output/14_technical_architecture.png)
+
 ---
 
 ## 目录结构
@@ -124,7 +130,8 @@ infographic-studio/
 ├── NOTICE                        # 署名声明与商业授权说明
 ├── .gitignore
 ├── scripts/
-│   ├── design_tokens.py          # 冻结视觉令牌与调色板白名单
+│   ├── design_tokens.py          # 冻结视觉令牌、分层主题、领域浅底色与调色板白名单
+│   ├── icon_library.py           # 36 款纯矢量 UI/触点图标 + 50+ 官方技术栈矢量 Logo
 │   ├── diagram_engines.py        # 时序图、流程图、BPMN 跨泳道、层级树引擎
 │   ├── infographic_kit.py        # 纯 Python 3 标准库矢量排版 SDK
 │   ├── svg_editor.py             # 已有 SVG 安全微调工具与结构大纲提取器
@@ -135,8 +142,8 @@ infographic-studio/
 │   ├── component-api.md          # Python SDK 完整接口速查手册
 │   └── editing-existing.md       # 已有信息图 3 层修改协议与 CLI 用法
 └── examples/
-    ├── showcase_suite.py         # 可一键运行的 13 图全原型示范生成脚本
-    └── output/                   # 预渲染全套示范画廊（01–13 SVG + 2× Retina PNG）
+    ├── showcase_suite.py         # 可一键运行的 14 图全原型示范生成脚本
+    └── output/                   # 预渲染全套示范画廊（01–14 SVG + 2× Retina PNG）
 ```
 
 ---
@@ -171,7 +178,7 @@ ln -sfn /path/to/infographic-studio ~/.agents/skills/infographic-studio
 
 ## 快速验证与常用命令
 
-### 1. 一键运行全套 13 图示范与严格质检
+### 1. 一键运行全套 14 图示范与严格质检
 ```bash
 cd infographic-studio
 python3 examples/showcase_suite.py

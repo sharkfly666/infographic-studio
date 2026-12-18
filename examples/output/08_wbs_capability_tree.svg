@@ -9,6 +9,34 @@
     <stop offset="0%" stop-color="#1D3F6E"/>
     <stop offset="100%" stop-color="#2A5894"/>
   </linearGradient>
+  <linearGradient id="layerGrad_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#0369A1"/>
+    <stop offset="100%" stop-color="#0284C7"/>
+  </linearGradient>
+  <linearGradient id="layerGrad_blue" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#1E40AF"/>
+    <stop offset="100%" stop-color="#2563EB"/>
+  </linearGradient>
+  <linearGradient id="layerGrad_indigo" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#4338CA"/>
+    <stop offset="100%" stop-color="#4F46E5"/>
+  </linearGradient>
+  <linearGradient id="layerGrad_teal" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#0F766E"/>
+    <stop offset="100%" stop-color="#0D9488"/>
+  </linearGradient>
+  <linearGradient id="layerGrad_emerald" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#047857"/>
+    <stop offset="100%" stop-color="#059669"/>
+  </linearGradient>
+  <linearGradient id="layerGrad_slate" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#1E293B"/>
+    <stop offset="100%" stop-color="#334155"/>
+  </linearGradient>
+  <linearGradient id="layerGrad_amber" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#92400E"/>
+    <stop offset="100%" stop-color="#B45309"/>
+  </linearGradient>
   <linearGradient id="opsGrad" x1="0%" y1="0%" x2="0%" y2="100%">
     <stop offset="0%" stop-color="#1E3A5F"/>
     <stop offset="100%" stop-color="#335C85"/>
@@ -83,7 +111,7 @@
 <text x="48" y="54" fill="#FFFFFF" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="700">企业级平台产品能力全景拆解树与项目 WBS 架构图</text>
 <text x="48" y="79" fill="#CBD8EC" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13">支持横向能力脑图（LR）与纵向组织/WBS 树（TB）｜纯净结构模式，按战略支柱清晰分层</text>
 <rect x="24" y="108" width="1552" height="854" rx="10" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
-<g transform="translate(44,124) scale(1.12)" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2 14 5.5 8 8.8 2 5.5 8 2.2Z"/><path d="m2 8.5 6 3.3 6-3.3"/><path d="m2 11.3 6 3.2 6-3.2"/></g>
+<g data-icon="layers" transform="translate(44,124) scale(1.12)" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2 14 5.5 8 8.8 2 5.5 8 2.2Z"/><path d="m2 8.5 6 3.3 6-3.3"/><path d="m2 11.3 6 3.2 6-3.2"/></g>
 <text x="68" y="138" fill="#1B365D" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15.5" font-weight="700">一、平台核心能力横向拆解脑图（L0 平台 → L1 战略支柱 → L2 核心交付项）</text>
 <text x="1556" y="138" fill="#64748B" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" text-anchor="end">共 4 大战略支柱 · 18 项能力叶节点</text>
 <text x="44" y="158" fill="#64748B" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">平滑贝塞尔色带按战略支柱统一配色；叶节点默认保持纯净结构风格，按需支持自定义角标</text>

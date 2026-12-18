@@ -297,22 +297,200 @@ def resolve_semantic(key: str) -> SemanticStyle:
 
 
 # ---------------------------------------------------------------------------
-# Structural Domain Accent Cycle (Cool Corporate Spectrum — Zero Clash)
+# Structural Domain Accent Cycle (Harmonious Muted Corporate Spectrum)
 # ---------------------------------------------------------------------------
 DOMAIN_ACCENTS: List[str] = [
     "#1D4ED8",  # 01 Royal Blue
-    "#0284C7",  # 02 Sky Blue
+    "#0284C7",  # 02 Cerulean Sky
     "#0D9488",  # 03 Teal
-    "#0F766E",  # 04 Deep Pine Teal
+    "#047857",  # 04 Deep Forest Emerald
     "#4F46E5",  # 05 Indigo
-    "#2563EB",  # 06 Cobalt Blue
-    "#0369A1",  # 07 Ocean Blue
-    "#1E40AF",  # 08 Deep Navy Blue
+    "#6D28D9",  # 06 Muted Violet
+    "#0369A1",  # 07 Ocean Steel
+    "#B45309",  # 08 Warm Bronze Ochre
     "#334155",  # 09 Executive Slate
-    "#7C3AED",  # 10 Deep Violet (extended)
-    "#047857",  # 11 Forest Emerald (extended)
-    "#B45309",  # 12 Warm Ochre (extended)
+    "#0F766E",  # 10 Deep Pine Teal
+    "#2563EB",  # 11 Cobalt Blue
+    "#1E40AF",  # 12 Deep Navy Blue
 ]
+
+
+# ---------------------------------------------------------------------------
+# Harmonious Architectural Layer Themes (Low-Saturation, Zero Clash)
+# ---------------------------------------------------------------------------
+@dataclass(frozen=True)
+class LayerTheme:
+    key: str
+    spine_stops: Tuple[Tuple[str, str], ...]
+    spine_overline: str
+    spine_caption: str
+    band_border: str
+    subpanel_fill: str
+    subpanel_border: str
+    subpanel_title: str
+    pill_fill: str
+    pill_stroke: str
+    pill_text: str
+
+
+LAYER_THEMES: Dict[str, LayerTheme] = {
+    # Classic default (100% backward-compatible with original executive-navy layers)
+    "navy": LayerTheme(
+        key="navy",
+        spine_stops=(("0%", "#1D3F6E"), ("100%", "#2A5894")),
+        spine_overline="#93C5FD",
+        spine_caption="#CBD8EC",
+        band_border="#D5E0EE",
+        subpanel_fill="#F8FBFF",
+        subpanel_border="#D3E0F0",
+        subpanel_title="#1B365D",
+        pill_fill="#EEF4FB",
+        pill_stroke="#C7D7EE",
+        pill_text="#1E3A5F",
+    ),
+    # Layer 1: Presentation / Multi-Channel Access / Client Frontends
+    "sky": LayerTheme(
+        key="sky",
+        spine_stops=(("0%", "#0369A1"), ("100%", "#0284C7")),
+        spine_overline="#BAE6FD",
+        spine_caption="#E0F2FE",
+        band_border="#C5DFEF",
+        subpanel_fill="#F4FAFF",
+        subpanel_border="#C5E2F6",
+        subpanel_title="#075985",
+        pill_fill="#FFFFFF",
+        pill_stroke="#B8DBF2",
+        pill_text="#0C4A6E",
+    ),
+    # Layer 2: Core Business Services / Application Microservices
+    "blue": LayerTheme(
+        key="blue",
+        spine_stops=(("0%", "#1E40AF"), ("100%", "#2563EB")),
+        spine_overline="#BFDBFE",
+        spine_caption="#DBEAFE",
+        band_border="#C7D7F5",
+        subpanel_fill="#F5F8FF",
+        subpanel_border="#CCDDF8",
+        subpanel_title="#1E3A8A",
+        pill_fill="#FFFFFF",
+        pill_stroke="#C3D6F7",
+        pill_text="#1E3A5F",
+    ),
+    # Layer 3: AI / Data Intelligence / Storage & Compute Fabric
+    "indigo": LayerTheme(
+        key="indigo",
+        spine_stops=(("0%", "#4338CA"), ("100%", "#4F46E5")),
+        spine_overline="#C7D2FE",
+        spine_caption="#E0E7FF",
+        band_border="#D4D6F6",
+        subpanel_fill="#F7F7FF",
+        subpanel_border="#D6D8F8",
+        subpanel_title="#3730A3",
+        pill_fill="#FFFFFF",
+        pill_stroke="#CFD2F6",
+        pill_text="#312E81",
+    ),
+    # Layer 4: Open Gateway / Service Mesh / Integration Bus
+    "teal": LayerTheme(
+        key="teal",
+        spine_stops=(("0%", "#0F766E"), ("100%", "#0D9488")),
+        spine_overline="#99F6E4",
+        spine_caption="#CCFBF1",
+        band_border="#BDE4DF",
+        subpanel_fill="#F2FBF9",
+        subpanel_border="#BCE5DE",
+        subpanel_title="#115E59",
+        pill_fill="#FFFFFF",
+        pill_stroke="#B2DFD8",
+        pill_text="#134E4A",
+    ),
+    # Optional: Ecosystem / Data Persistence / Fulfillment Layer
+    "emerald": LayerTheme(
+        key="emerald",
+        spine_stops=(("0%", "#047857"), ("100%", "#059669")),
+        spine_overline="#A7F3D0",
+        spine_caption="#D1FAE5",
+        band_border="#BFE5D4",
+        subpanel_fill="#F3FBF7",
+        subpanel_border="#BCE4D1",
+        subpanel_title="#065F46",
+        pill_fill="#FFFFFF",
+        pill_stroke="#B3DFCA",
+        pill_text="#064E3B",
+    ),
+    # Vertical Pillar / Ops / Security / Infrastructure Layer
+    "slate": LayerTheme(
+        key="slate",
+        spine_stops=(("0%", "#1E293B"), ("100%", "#334155")),
+        spine_overline="#CBD5E1",
+        spine_caption="#E2E8F0",
+        band_border="#CBD5E1",
+        subpanel_fill="#F7F9FC",
+        subpanel_border="#D2DBE6",
+        subpanel_title="#1E293B",
+        pill_fill="#FFFFFF",
+        pill_stroke="#CBD5E1",
+        pill_text="#334155",
+    ),
+    # Optional: Governance / Risk / FinOps Spotlight Layer (Calm Warm Ochre)
+    "amber": LayerTheme(
+        key="amber",
+        spine_stops=(("0%", "#92400E"), ("100%", "#B45309")),
+        spine_overline="#FDE68A",
+        spine_caption="#FEF3C7",
+        band_border="#EAD9BA",
+        subpanel_fill="#FCF9F2",
+        subpanel_border="#ECD9B4",
+        subpanel_title="#78350F",
+        pill_fill="#FFFFFF",
+        pill_stroke="#E6CF9E",
+        pill_text="#78350F",
+    ),
+}
+
+
+def resolve_layer_theme(key: str) -> LayerTheme:
+    """Resolve an architectural layer theme key cleanly."""
+    k = (key or "navy").strip().lower()
+    if k == "violet":
+        k = "indigo"
+    return LAYER_THEMES.get(k, LAYER_THEMES["navy"])
+
+
+# ---------------------------------------------------------------------------
+# Subtle Pastel Surface Companion Map for Domain-Accented Modules
+# ---------------------------------------------------------------------------
+@dataclass(frozen=True)
+class DomainSurface:
+    panel_fill: str
+    panel_border: str
+    pill_fill: str
+    pill_stroke: str
+    pill_text: str
+
+
+DOMAIN_SURFACE_MAP: Dict[str, DomainSurface] = {
+    "#1d4ed8": DomainSurface("#F4F8FF", "#C9DDFB", "#FFFFFF", "#BFD6FA", "#1E3A5F"),
+    "#0284c7": DomainSurface("#F2FAFF", "#C2E2F7", "#FFFFFF", "#B8DCF5", "#0C4A6E"),
+    "#0d9488": DomainSurface("#F2FBF9", "#BCE5DE", "#FFFFFF", "#B0DFD7", "#134E4A"),
+    "#047857": DomainSurface("#F3FBF7", "#BFE6D2", "#FFFFFF", "#B3DFC8", "#064E3B"),
+    "#4f46e5": DomainSurface("#F6F6FF", "#D4D6F8", "#FFFFFF", "#C9CBF6", "#312E81"),
+    "#6d28d9": DomainSurface("#F8F5FF", "#DDD1FA", "#FFFFFF", "#D2C2F7", "#4C1D95"),
+    "#7c3aed": DomainSurface("#F8F5FF", "#DDD1FA", "#FFFFFF", "#D2C2F7", "#4C1D95"),
+    "#0369a1": DomainSurface("#F3F9FD", "#C4DDF0", "#FFFFFF", "#B8D5EC", "#0C4A6E"),
+    "#b45309": DomainSurface("#FCF9F2", "#ECD9B4", "#FFFFFF", "#E6CF9E", "#78350F"),
+    "#334155": DomainSurface("#F7F9FC", "#D2DBE6", "#FFFFFF", "#CBD5E1", "#334155"),
+    "#0f766e": DomainSurface("#F2FBF9", "#B7E3DC", "#FFFFFF", "#AADBD3", "#134E4A"),
+    "#2563eb": DomainSurface("#F5F8FF", "#CCDDF8", "#FFFFFF", "#C3D6F7", "#1E3A5F"),
+    "#1e40af": DomainSurface("#F4F7FC", "#C6D5EE", "#FFFFFF", "#B9CCE9", "#1E3A5F"),
+}
+
+_DEFAULT_DOMAIN_SURFACE = DomainSurface("#F9FBFE", "#D3E0F0", "#EEF4FB", "#C7D7EE", "#1E3A5F")
+
+
+def resolve_domain_surface(accent: str) -> DomainSurface:
+    """Return harmonious low-saturation surface & pill tokens for a domain accent."""
+    return DOMAIN_SURFACE_MAP.get((accent or "").strip().lower(), _DEFAULT_DOMAIN_SURFACE)
 
 SWIMLANE_THEMES: Dict[str, Dict[str, str]] = {
     "blue": {"bg": "#EFF6FF", "border": "#BFDBFE", "accent": "#2563EB", "arrow": "arrBlue"},
@@ -403,6 +581,18 @@ def get_approved_palette() -> set[str]:
             colors.add(field.lower())
     for c in DOMAIN_ACCENTS:
         colors.add(c.lower())
+    for lt in LAYER_THEMES.values():
+        for _, sc in lt.spine_stops:
+            colors.add(sc.lower())
+        for field in (
+            lt.spine_overline, lt.spine_caption, lt.band_border,
+            lt.subpanel_fill, lt.subpanel_border, lt.subpanel_title,
+            lt.pill_fill, lt.pill_stroke, lt.pill_text,
+        ):
+            colors.add(field.lower())
+    for ds in DOMAIN_SURFACE_MAP.values():
+        for field in (ds.panel_fill, ds.panel_border, ds.pill_fill, ds.pill_stroke, ds.pill_text):
+            colors.add(field.lower())
     for st_dict in SWIMLANE_THEMES.values():
         for k in ("bg", "border", "accent"):
             colors.add(st_dict[k].lower())

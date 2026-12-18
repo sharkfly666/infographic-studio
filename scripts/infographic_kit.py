@@ -30,6 +30,7 @@ from design_tokens import (
     DOMAIN_ACCENTS,
     FONT_FAMILY,
     FONT_MONO,
+    LAYER_THEMES,
     LAYOUT,
     SEMANTIC_STYLES,
     SURFACES,
@@ -37,10 +38,15 @@ from design_tokens import (
     TEXT,
     THEMES,
     TYPE_SCALE,
+    DomainSurface,
+    LayerTheme,
     SemanticStyle,
+    resolve_domain_surface,
+    resolve_layer_theme,
     resolve_semantic,
 )
 from diagram_engines import DiagramEnginesMixin
+from icon_library import TECH_LOGOS, UI_ICONS, resolve_visual_mark
 
 
 # ---------------------------------------------------------------------------
@@ -225,81 +231,8 @@ def nice_axis_max(max_val: float, tick_count: int = 4) -> Tuple[float, float]:
     return top, step
 
 
-# ---------------------------------------------------------------------------
-# Minimalist Geometric Vector Icon Pack (16x16 coordinate space)
-# ---------------------------------------------------------------------------
-ICON_PATHS: Dict[str, List[str]] = {
-    "server": [
-        '<rect x="2" y="2" width="12" height="4.5" rx="1.2"/>',
-        '<rect x="2" y="9.5" width="12" height="4.5" rx="1.2"/>',
-        '<circle cx="4.5" cy="4.25" r="0.7" fill="currentColor" stroke="none"/>',
-        '<circle cx="4.5" cy="11.75" r="0.7" fill="currentColor" stroke="none"/>',
-    ],
-    "cloud": [
-        '<path d="M4.5 13h7.5a3 3 0 0 0 .4-5.97A4.5 4.5 0 0 0 3.7 6.1 2.8 2.8 0 0 0 4.5 13Z"/>',
-    ],
-    "shield": [
-        '<path d="M8 1.8 13.5 4v3.8c0 3.2-2.2 5.4-5.5 6.5-3.3-1.1-5.5-3.3-5.5-6.5V4L8 1.8Z"/>',
-        '<path d="m5.8 8.1 1.5 1.5 3.1-3.1"/>',
-    ],
-    "database": [
-        '<ellipse cx="8" cy="3.8" rx="5.5" ry="2"/>',
-        '<path d="M2.5 3.8v8.4c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2V3.8"/>',
-        '<path d="M2.5 8c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2"/>',
-    ],
-    "cpu": [
-        '<rect x="4.5" y="4.5" width="7" height="7" rx="1.2"/>',
-        '<path d="M6.5 2v2.5M9.5 2v2.5M6.5 11.5V14M9.5 11.5V14M2 6.5h2.5M2 9.5h2.5M11.5 6.5H14M11.5 9.5H14"/>',
-    ],
-    "users": [
-        '<circle cx="6.2" cy="5.5" r="2.2"/>',
-        '<path d="M2.2 13.5c0-2.1 1.8-3.5 4-3.5s4 1.4 4 3.5"/>',
-        '<circle cx="11.4" cy="6.2" r="1.6"/>',
-        '<path d="M11.2 10.2c1.6 0 2.8 1 2.8 2.8"/>',
-    ],
-    "chart": [
-        '<path d="M2.5 13.5h11"/>',
-        '<rect x="3.5" y="8" width="2.2" height="5.5" rx="0.5"/>',
-        '<rect x="6.9" y="5" width="2.2" height="8.5" rx="0.5"/>',
-        '<rect x="10.3" y="2.5" width="2.2" height="11" rx="0.5"/>',
-    ],
-    "layers": [
-        '<path d="M8 2.2 14 5.5 8 8.8 2 5.5 8 2.2Z"/>',
-        '<path d="m2 8.5 6 3.3 6-3.3"/>',
-        '<path d="m2 11.3 6 3.2 6-3.2"/>',
-    ],
-    "check": [
-        '<circle cx="8" cy="8" r="6"/>',
-        '<path d="m5.3 8.2 1.8 1.8 3.6-3.8"/>',
-    ],
-    "alert": [
-        '<path d="M8 2.2 14.2 13H1.8L8 2.2Z"/>',
-        '<path d="M8 6.3v3.2"/>',
-        '<circle cx="8" cy="11.3" r="0.6" fill="currentColor" stroke="none"/>',
-    ],
-    "clock": [
-        '<circle cx="8" cy="8" r="6"/>',
-        '<path d="M8 4.6V8l2.5 1.5"/>',
-    ],
-    "rocket": [
-        '<path d="M9.5 6.5c2.2-2.2 4-3.8 4.2-4.2-.4.2-2 2-4.2 4.2"/>',
-        '<path d="M5.5 10.5 3.5 12.5M7 3.8C9.8 2.2 13.5 2.5 13.5 2.5s.3 3.7-1.3 6.5L8.7 12.5 3.5 7.3 7 3.8Z"/>',
-    ],
-    "target": [
-        '<circle cx="8" cy="8" r="6"/>',
-        '<circle cx="8" cy="8" r="3.2"/>',
-        '<circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/>',
-    ],
-    "doc": [
-        '<path d="M4 2h5.5L13 5.5V14H4V2Z"/>',
-        '<path d="M9.5 2v3.5H13M6 8h4.5M6 10.8h4.5"/>',
-    ],
-    "link": [
-        '<path d="M6.5 9.5 9.5 6.5"/>',
-        '<path d="M8.5 4.8 10 3.3a2.6 2.6 0 0 1 3.7 3.7l-1.5 1.5"/>',
-        '<path d="M7.5 11.2 6 12.7a2.6 2.6 0 0 1-3.7-3.7l1.5-1.5"/>',
-    ],
-}
+# Backward-compatible icon registry alias (full library in icon_library.py)
+ICON_PATHS: Dict[str, List[str]] = UI_ICONS
 
 
 # ---------------------------------------------------------------------------
@@ -376,6 +309,7 @@ class InfographicCanvas(DiagramEnginesMixin):
         self.pad_x: float = float(LAYOUT["pad_x"])
         self.content_w: float = float(self.width - 2 * LAYOUT["pad_x"])
         self._max_y: float = 0.0
+        self._layer_bands: List[Tuple[float, float, float, float, str]] = []
 
     # --- Low-level primitives ------------------------------------------------
     def _track_y(self, y: float) -> None:
@@ -551,6 +485,29 @@ class InfographicCanvas(DiagramEnginesMixin):
             cur_y += lh
         return cur_y
 
+    def draw_logo(
+        self,
+        name: str,
+        x: float,
+        y: float,
+        size: float = 16.0,
+    ) -> bool:
+        """Render an official multi-color vector tech stack / platform logo from TECH_LOGOS."""
+        resolved = resolve_visual_mark(f"logo:{name}") or resolve_visual_mark(name)
+        if not resolved or resolved[0] != "logo":
+            return False
+        key = resolved[1]
+        shapes = TECH_LOGOS.get(key)
+        if not shapes:
+            return False
+        scale = size / 24.0
+        inner = "".join(shapes)
+        self.elements.append(
+            f'<g data-logo="{esc(key)}" transform="translate({fmt(x)},{fmt(y)}) scale({fmt(scale)})">{inner}</g>'
+        )
+        self._track_y(y + size)
+        return True
+
     def draw_icon(
         self,
         name: str,
@@ -559,19 +516,33 @@ class InfographicCanvas(DiagramEnginesMixin):
         size: float = 16.0,
         color: str = TEXT["navy"],
         stroke_width: float = 1.6,
-    ) -> None:
-        """Render a crisp geometric icon from ICON_PATHS."""
-        shapes = ICON_PATHS.get(name)
+    ) -> bool:
+        """Render a crisp geometric icon (UI_ICONS) or official brand logo (TECH_LOGOS)."""
+        resolved = resolve_visual_mark(name)
+        if not resolved:
+            return False
+        kind, key = resolved
+        if kind == "logo":
+            return self.draw_logo(key, x, y, size=size)
+        shapes = UI_ICONS.get(key)
         if not shapes:
-            return
+            return False
         scale = size / 16.0
         inner = "".join(s.replace("currentColor", color) for s in shapes)
         self.elements.append(
-            f'<g transform="translate({fmt(x)},{fmt(y)}) scale({fmt(scale)})" '
+            f'<g data-icon="{esc(key)}" transform="translate({fmt(x)},{fmt(y)}) scale({fmt(scale)})" '
             f'fill="none" stroke="{color}" stroke-width="{fmt(stroke_width)}" '
             f'stroke-linecap="round" stroke-linejoin="round">{inner}</g>'
         )
         self._track_y(y + size)
+        return True
+
+    def _find_layer_theme(self, x: float, y: float) -> Optional[str]:
+        """Return enclosing layer band theme key if `(x, y)` sits inside a drawn layer band."""
+        for bx1, by1, bx2, by2, th_key in reversed(self._layer_bands):
+            if bx1 <= x <= bx2 and by1 <= y <= by2:
+                return th_key
+        return None
 
     # --- Master Layout Helpers -----------------------------------------------
     def advance(self, delta: float) -> float:
@@ -674,19 +645,25 @@ class InfographicCanvas(DiagramEnginesMixin):
     def draw_dark_footer(
         self,
         title: str,
-        body: str,
+        body: str = "",
         legend: Optional[Sequence[Union[str, Tuple[str, str]]]] = None,
         legend_label: str = "图例：",
         height: float = 72.0,
+        tech_items: Optional[Sequence[Union[str, Dict[str, Any]]]] = None,
     ) -> float:
-        """Draw dark slate bottom infrastructure/notes bar with optional custom legend.
+        """Draw dark slate bottom infrastructure/notes bar with optional custom legend or tech-logo chips.
 
         Pass `legend=None` (default) for pure structural diagrams with no status legend.
-        When using a legend, prefer explicit `(tone, label)` tuples matching user data.
+        Pass `tech_items=[{"label": "Kubernetes", "logo": "kubernetes"}, ...]` to render
+        crisp dark-mode official tech stack chips inside the infrastructure bar.
         """
         x = self.pad_x
         y = max(self.cursor_y, self._max_y + LAYOUT["section_gap"]) if self._max_y > 0 else self.cursor_y
         w = self.content_w
+        if tech_items and body:
+            height = max(height, 102.0)
+        elif tech_items:
+            height = max(height, 78.0)
         self.rect(x, y, w, height, fill=SURFACES["dark_footer"], rx=10, shadow=True)
 
         reserved_right = 0.0
@@ -712,8 +689,36 @@ class InfographicCanvas(DiagramEnginesMixin):
                 reserved_right = (x + w - rx_cursor) + 20.0
 
         text_max_w = w - 40.0 - reserved_right
-        self.text(x + 20, y + 27, title, size=12.5, weight=700, fill=SURFACES["dark_footer_title"], max_width=text_max_w)
-        self.text(x + 20, y + 52, body, size=12.0, weight=400, fill=SURFACES["dark_footer_body"], max_width=text_max_w)
+        self.text(x + 20, y + 26, title, size=12.5, weight=700, fill=SURFACES["dark_footer_title"], max_width=text_max_w)
+        if body:
+            self.text(x + 20, y + 48, body, size=12.0, weight=400, fill=SURFACES["dark_footer_body"], max_width=text_max_w)
+
+        if tech_items:
+            chip_y = y + (61.0 if body else 38.0)
+            chip_h = 28.0
+            cx = x + 20.0
+            max_x = x + w - 20.0 - reserved_right
+            for raw_item in tech_items:
+                if isinstance(raw_item, str):
+                    lbl, icon_name = raw_item, None
+                else:
+                    lbl = str(raw_item.get("label") or raw_item.get("text") or "")
+                    icon_name = raw_item.get("logo") or raw_item.get("icon")
+                has_mark = bool(icon_name and resolve_visual_mark(str(icon_name)))
+                tw = measure_text(lbl, 11.5, 600)
+                cw = tw + (36.0 if has_mark else 20.0)
+                if cx + cw > max_x + 1.0:
+                    break
+                self.rect(cx, chip_y, cw, chip_h, fill="#334155", stroke="#475569", stroke_width=1.0, rx=6)
+                if has_mark:
+                    # Crisp white logo plate so dark/colored official logos pop cleanly on dark slate
+                    self.rect(cx + 5.0, chip_y + 4.0, 20.0, 20.0, fill="#FFFFFF", rx=4)
+                    self.draw_icon(str(icon_name), cx + 7.5, chip_y + 6.5, size=15.0, color="#1E3A5F")
+                    self.text(cx + 30.0, chip_y + 18.2, lbl, size=11.5, weight=600, fill="#E2E8F0")
+                else:
+                    self.text(cx + cw / 2.0, chip_y + 18.2, lbl, size=11.5, weight=600, fill="#E2E8F0", anchor="middle")
+                cx += cw + 8.0
+
         self.cursor_y = y + height + 16.0
         return self.cursor_y
 
@@ -736,13 +741,15 @@ class InfographicCanvas(DiagramEnginesMixin):
         badge_text: Optional[str] = None,
         font_size: float = 12.0,
         min_width: float = 78.0,
+        icon: Optional[str] = None,
     ) -> float:
         fw = 600 if resolve_semantic(status).key != "default" else 500
         tw = measure_text(label, font_size, fw)
+        icon_extra = 21.0 if (icon and resolve_visual_mark(icon)) else 0.0
         if badge_text:
             bw = max(28.0, measure_text(badge_text, 10.0, 700) + 8.0)
-            return max(min_width, tw + 9.0 + 9.0 + bw + 7.0)
-        return max(min_width, tw + 20.0)
+            return max(min_width, tw + icon_extra + 9.0 + 9.0 + bw + 7.0)
+        return max(min_width, tw + icon_extra + 20.0)
 
     def draw_pill(
         self,
@@ -755,24 +762,49 @@ class InfographicCanvas(DiagramEnginesMixin):
         badge_text: Optional[str] = None,
         font_size: float = 12.0,
         rx: float = LAYOUT["pill_rx"],
+        icon: Optional[str] = None,
+        default_surface: Optional[Tuple[str, str, str]] = None,
+        icon_color: Optional[str] = None,
     ) -> None:
-        """Draw a single pill (centered, or left-aligned + optional mini badge)."""
+        """Draw a single pill with optional leading vector icon/official logo and right mini-badge."""
         st = resolve_semantic(status)
+        if st.key == "default" and default_surface is not None:
+            fill_col, stroke_col, text_col = default_surface
+        else:
+            fill_col, stroke_col, text_col = st.fill, st.stroke, st.text
         fw = 600 if st.key != "default" else 500
-        self.rect(x, y, w, h, fill=st.fill, stroke=st.stroke, stroke_width=1.0, rx=rx)
+        self.rect(x, y, w, h, fill=fill_col, stroke=stroke_col, stroke_width=1.0, rx=rx)
         ty = y + h * 0.66
+        has_mark = bool(icon and resolve_visual_mark(icon))
+        icon_sz = min(15.0, max(12.0, h - 9.0))
+        icon_gap = 6.0
+        ic_col = icon_color or text_col
+
         if badge_text:
             bw = max(28.0, measure_text(badge_text, 10.0, 700) + 8.0)
             bx = x + w - bw - 5.0
             bh = min(18.0, h - 8.0)
             by = y + (h - bh) / 2.0
-            avail_text_w = max(20.0, bx - (x + 9.0) - 5.0)
-            self.text(x + 9.0, ty, label, size=font_size, weight=fw, fill=st.text, max_width=avail_text_w)
+            tx = x + 9.0
+            if has_mark and icon:
+                self.draw_icon(icon, x + 8.0, y + (h - icon_sz) / 2.0, size=icon_sz, color=ic_col)
+                tx = x + 8.0 + icon_sz + icon_gap
+            avail_text_w = max(20.0, bx - tx - 5.0)
+            self.text(tx, ty, label, size=font_size, weight=fw, fill=text_col, max_width=avail_text_w)
             self.rect(bx, by, bw, bh, fill="#FFFFFF", fill_opacity=0.82, rx=3)
-            self.text(bx + bw / 2.0, by + bh * 0.72, badge_text, size=10.0, weight=700, fill=st.text, anchor="middle")
+            self.text(bx + bw / 2.0, by + bh * 0.72, badge_text, size=10.0, weight=700, fill=text_col, anchor="middle")
+        elif has_mark and icon:
+            avail_tw = max(16.0, w - icon_sz - icon_gap - 16.0)
+            shown_tw = min(measure_text(label, font_size, fw), avail_tw)
+            content_w = icon_sz + icon_gap + shown_tw
+            ix = max(x + 8.0, x + (w - content_w) / 2.0)
+            iy = y + (h - icon_sz) / 2.0
+            self.draw_icon(icon, ix, iy, size=icon_sz, color=ic_col)
+            tx = ix + icon_sz + icon_gap
+            self.text(tx, ty, label, size=font_size, weight=fw, fill=text_col, max_width=max(16.0, (x + w - 6.0) - tx))
         else:
             self.text(
-                x + w / 2.0, ty, label, size=font_size, weight=fw, fill=st.text,
+                x + w / 2.0, ty, label, size=font_size, weight=fw, fill=text_col,
                 anchor="middle", max_width=w - 10.0,
             )
 
@@ -781,15 +813,17 @@ class InfographicCanvas(DiagramEnginesMixin):
         x: float,
         y: float,
         w: float,
-        items: Sequence[Union[str, Tuple[str, str], Dict[str, Any]]],
+        items: Sequence[Union[str, Tuple[str, ...], Dict[str, Any]]],
         cols: int = 2,
         pill_h: float = 26.0,
         gap_x: float = 8.0,
         gap_y: float = 7.0,
         font_size: float = 11.8,
         show_badge: bool = False,
+        default_surface: Optional[Tuple[str, str, str]] = None,
+        icon_color: Optional[str] = None,
     ) -> float:
-        """Draw uniform-column grid of semantic pills."""
+        """Draw uniform-column grid of semantic/icon-equipped pills."""
         if not items:
             return y
         pw = (w - gap_x * (cols - 1)) / cols
@@ -799,15 +833,18 @@ class InfographicCanvas(DiagramEnginesMixin):
             c = idx % cols
             px = x + c * (pw + gap_x)
             py = y + r * (pill_h + gap_y)
-            label, status, badge = self._normalize_pill_item(raw_item, show_badge)
-            self.draw_pill(px, py, pw, label, status=status, h=pill_h, badge_text=badge, font_size=font_size)
+            label, status, badge, icon = self._normalize_pill_item(raw_item, show_badge)
+            self.draw_pill(
+                px, py, pw, label, status=status, h=pill_h, badge_text=badge, font_size=font_size,
+                icon=icon, default_surface=default_surface, icon_color=icon_color,
+            )
             cur_y = py + pill_h
         return cur_y
 
     def measure_pill_flow_height(
         self,
         w: float,
-        items: Sequence[Union[str, Tuple[str, str], Dict[str, Any]]],
+        items: Sequence[Union[str, Tuple[str, ...], Dict[str, Any]]],
         pill_h: float = LAYOUT["pill_h"],
         gap_x: float = LAYOUT["pill_gap_x"],
         gap_y: float = LAYOUT["pill_gap_y"],
@@ -820,8 +857,8 @@ class InfographicCanvas(DiagramEnginesMixin):
         rows = 1
         cx = 0.0
         for raw_item in items:
-            label, status, badge = self._normalize_pill_item(raw_item, show_badge)
-            pw = min(w, self.measure_pill_width(label, status, badge, font_size, min_width))
+            label, status, badge, icon = self._normalize_pill_item(raw_item, show_badge)
+            pw = min(w, self.measure_pill_width(label, status, badge, font_size, min_width, icon=icon))
             if cx > 0 and cx + pw > w + 0.5:
                 rows += 1
                 cx = pw + gap_x
@@ -834,7 +871,7 @@ class InfographicCanvas(DiagramEnginesMixin):
         x: float,
         y: float,
         w: float,
-        items: Sequence[Union[str, Tuple[str, str], Dict[str, Any]]],
+        items: Sequence[Union[str, Tuple[str, ...], Dict[str, Any]]],
         pill_h: float = LAYOUT["pill_h"],
         gap_x: float = LAYOUT["pill_gap_x"],
         gap_y: float = LAYOUT["pill_gap_y"],
@@ -842,29 +879,34 @@ class InfographicCanvas(DiagramEnginesMixin):
         min_width: float = 78.0,
         show_badge: bool = False,
         rx: float = LAYOUT["pill_rx"],
+        default_surface: Optional[Tuple[str, str, str]] = None,
+        icon_color: Optional[str] = None,
     ) -> float:
-        """Draw naturally flowing wrapped pills with automatic row breaks."""
+        """Draw naturally flowing wrapped pills with automatic row breaks and icon/logo support."""
         if not items:
             return y
         cx = x
         cy = y
         right_limit = x + w
         for raw_item in items:
-            label, status, badge = self._normalize_pill_item(raw_item, show_badge)
-            pw = min(w, self.measure_pill_width(label, status, badge, font_size, min_width))
+            label, status, badge, icon = self._normalize_pill_item(raw_item, show_badge)
+            pw = min(w, self.measure_pill_width(label, status, badge, font_size, min_width, icon=icon))
             if cx > x + 0.5 and cx + pw > right_limit + 0.5:
                 cx = x
                 cy += pill_h + gap_y
-            self.draw_pill(cx, cy, pw, label, status=status, h=pill_h, badge_text=badge, font_size=font_size, rx=rx)
+            self.draw_pill(
+                cx, cy, pw, label, status=status, h=pill_h, badge_text=badge, font_size=font_size,
+                rx=rx, icon=icon, default_surface=default_surface, icon_color=icon_color,
+            )
             cx += pw + gap_x
         return cy + pill_h
 
     @staticmethod
     def _normalize_pill_item(
-        item: Union[str, Tuple[str, str], Dict[str, Any]], show_badge: bool
-    ) -> Tuple[str, str, Optional[str]]:
+        item: Union[str, Tuple[str, ...], Dict[str, Any]], show_badge: bool
+    ) -> Tuple[str, str, Optional[str], Optional[str]]:
         if isinstance(item, str):
-            return item, "default", None
+            return item, "default", None, None
         if isinstance(item, tuple):
             label = str(item[0])
             status = str(item[1]) if len(item) > 1 else "default"
@@ -874,7 +916,8 @@ class InfographicCanvas(DiagramEnginesMixin):
                 if len(item) > 2
                 else (st.short_badge if (show_badge and st.short_badge) else None)
             )
-            return label, status, badge
+            icon = str(item[3]) if len(item) > 3 and item[3] else None
+            return label, status, badge, icon
         label = str(item.get("label") or item.get("text") or "")
         status = str(item.get("status", "default"))
         st = resolve_semantic(status)
@@ -884,7 +927,10 @@ class InfographicCanvas(DiagramEnginesMixin):
             badge = st.short_badge
         else:
             badge = None
-        return label, status, badge
+        raw_logo = item.get("logo")
+        raw_icon = item.get("icon")
+        icon = (f"logo:{raw_logo}" if raw_logo else (str(raw_icon) if raw_icon else None))
+        return label, status, badge, icon
 
     # --- 4. KPI Summary Strip ------------------------------------------------
     def draw_kpi_strip(
@@ -938,6 +984,53 @@ class InfographicCanvas(DiagramEnginesMixin):
         return self.cursor_y
 
     # --- 5. Actor Strip ------------------------------------------------------
+    def _draw_actor_card(
+        self,
+        cx: float,
+        y: float,
+        cw: float,
+        height: float,
+        act: Dict[str, Any],
+        accent: str,
+        arrow_len: float,
+        arrow_stroke: str,
+    ) -> None:
+        self.rect(cx, y, cw, height, fill="#FFFFFF", stroke=SURFACES["card_border"], stroke_width=1.2, rx=8, shadow=True)
+        self.rect(cx, y, 6, height, fill=accent, rx=3)
+        icon_name = act.get("logo") or act.get("icon")
+        tx = cx + 18.0
+        if icon_name and resolve_visual_mark(str(icon_name)):
+            plate_sz = 30.0
+            py = y + (height - plate_sz) / 2.0
+            self.rect(cx + 14.0, py, plate_sz, plate_sz, fill=accent, fill_opacity=0.10, rx=7)
+            self.draw_icon(str(icon_name), cx + 14.0 + 7.0, py + 7.0, size=16.0, color=accent)
+            tx = cx + 52.0
+
+        # Optional mini row of channel/device icons on top-right (e.g. ["pc", "mobile", "wechat", "miniprogram"])
+        right_reserved = 10.0
+        channel_icons = act.get("channel_icons") or []
+        if channel_icons:
+            valid_ch = [str(ci) for ci in channel_icons if resolve_visual_mark(str(ci))]
+            if valid_ch:
+                ch_sz = 14.0
+                ch_gap = 5.0
+                total_ch_w = len(valid_ch) * ch_sz + (len(valid_ch) - 1) * ch_gap
+                ix = cx + cw - 10.0 - total_ch_w
+                iy = y + 9.0
+                for ci in valid_ch:
+                    self.draw_icon(ci, ix, iy, size=ch_sz, color=accent)
+                    ix += ch_sz + ch_gap
+                right_reserved = total_ch_w + 18.0
+
+        title_max_w = max(40.0, (cx + cw - right_reserved) - tx)
+        sub_max_w = max(40.0, (cx + cw - 10.0) - tx)
+        self.text(tx, y + 22, str(act["title"]), size=13.0, weight=700, fill=TEXT["primary"], max_width=title_max_w)
+        if act.get("sub"):
+            self.text(tx, y + 41, str(act["sub"]), size=11.0, fill=TEXT["subtle"], max_width=sub_max_w)
+        if arrow_len > 0:
+            mid = cx + cw / 2.0
+            self.line(mid, y + height, mid, y + height + arrow_len, stroke=arrow_stroke, stroke_width=1.5, marker_end="arrNavy")
+
     def draw_actor_strip(
         self,
         actors: Sequence[Dict[str, Any]],
@@ -947,32 +1040,18 @@ class InfographicCanvas(DiagramEnginesMixin):
         height: float = 52.0,
         arrow_len: float = 15.0,
     ) -> float:
-        """Draw top user/role actor strip with left accent bars and downward arrows."""
+        """Draw top user/role actor strip with left accent bars, optional icons/channel badges, and downward arrows."""
         y = self.cursor_y
         mw = (self.content_w - right_w - 14.0) if (right_actor and main_w is None) else (main_w or self.content_w)
         cols = self.col_rects([1] * len(actors), gap=12.0, x=self.pad_x, width=mw)
         for idx, ((cx, cw), act) in enumerate(zip(cols, actors)):
             accent = act.get("color", DOMAIN_ACCENTS[idx % len(DOMAIN_ACCENTS)])
-            self.rect(cx, y, cw, height, fill="#FFFFFF", stroke=SURFACES["card_border"], stroke_width=1.2, rx=8, shadow=True)
-            self.rect(cx, y, 6, height, fill=accent, rx=3)
-            self.text(cx + 18, y + 22, str(act["title"]), size=13.0, weight=700, fill=TEXT["primary"], max_width=cw - 28)
-            if act.get("sub"):
-                self.text(cx + 18, y + 41, str(act["sub"]), size=11.0, fill=TEXT["subtle"], max_width=cw - 28)
-            if arrow_len > 0:
-                mid = cx + cw / 2.0
-                self.line(mid, y + height, mid, y + height + arrow_len, stroke="#64748B", stroke_width=1.5, marker_end="arrNavy")
+            self._draw_actor_card(cx, y, cw, height, act, accent, arrow_len, "#64748B")
 
         if right_actor:
             rx = self.pad_x + mw + 14.0
             accent = right_actor.get("color", "#334155")
-            self.rect(rx, y, right_w, height, fill="#FFFFFF", stroke=SURFACES["card_border"], stroke_width=1.2, rx=8, shadow=True)
-            self.rect(rx, y, 6, height, fill=accent, rx=3)
-            self.text(rx + 18, y + 22, str(right_actor["title"]), size=13.0, weight=700, fill=TEXT["primary"], max_width=right_w - 28)
-            if right_actor.get("sub"):
-                self.text(rx + 18, y + 41, str(right_actor["sub"]), size=11.0, fill=TEXT["subtle"], max_width=right_w - 28)
-            if arrow_len > 0:
-                mid = rx + right_w / 2.0
-                self.line(mid, y + height, mid, y + height + arrow_len, stroke="#334155", stroke_width=1.5, marker_end="arrNavy")
+            self._draw_actor_card(rx, y, right_w, height, right_actor, accent, arrow_len, "#334155")
 
         self.cursor_y = y + height + arrow_len + 3.0
         return self.cursor_y
@@ -988,28 +1067,49 @@ class InfographicCanvas(DiagramEnginesMixin):
         x: Optional[float] = None,
         w: Optional[float] = None,
         spine_w: float = LAYOUT["layer_spine_w"],
+        theme: str = "navy",
+        icon: Optional[str] = None,
     ) -> Tuple[float, float, float, float]:
-        """Draw a horizontal architecture layer container + left navy spine.
+        """Draw a horizontal architecture layer container + color-themed left spine.
+
+        - `theme`: `"navy"` (default), `"sky"`, `"blue"`, `"indigo"`, `"teal"`, `"emerald"`, `"slate"`, `"amber"`.
+        - `icon`: optional vector icon name rendered cleanly at the top of the spine.
 
         Returns inner content box `(inner_x, inner_y, inner_w, inner_h)`.
         """
         bx = self.pad_x if x is None else x
         bw = self.content_w if w is None else w
-        self.rect(bx, y, bw, h, fill="#FFFFFF", stroke=SURFACES["card_border"], stroke_width=1.2, rx=10, shadow=True)
+        lt = resolve_layer_theme(theme)
+        grad_id = "layerGrad" if lt.key == "navy" else f"layerGrad_{lt.key}"
+        self.rect(bx, y, bw, h, fill="#FFFFFF", stroke=lt.band_border, stroke_width=1.2, rx=10, shadow=True)
         sx, sy, sh = bx + 10, y + 10, h - 20
-        self.rect(sx, sy, spine_w, sh, fill="url(#layerGrad)", rx=8)
+        self.rect(sx, sy, spine_w, sh, fill=f"url(#{grad_id})", rx=8)
 
-        # Center stack of overline + title_lines + caption vertically inside spine
-        block_h = 16 + len(title_lines) * 20 + (16 if caption else 0)
-        ty = sy + (sh - block_h) / 2.0 + 11.0
+        # Register spatial band so nested draw_sub_panel() calls auto-inherit the layer theme
+        self._layer_bands.append((bx, y, bx + bw, y + h, lt.key))
+
+        # Center stack of optional icon + overline + title_lines + caption vertically inside spine
+        has_icon = bool(icon and resolve_visual_mark(icon))
+        icon_block = 24.0 if (has_icon and sh >= 96.0) else 0.0
+        block_h = icon_block + 16.0 + len(title_lines) * 20.0 + (16.0 if caption else 0.0)
         scx = sx + spine_w / 2.0
-        self.text(scx, ty, overline, size=10.5, weight=600, fill="#93C5FD", anchor="middle")
+        top_y = sy + (sh - block_h) / 2.0
+        if icon_block > 0 and icon:
+            resolved = resolve_visual_mark(icon)
+            if resolved and resolved[0] == "logo":
+                self.rect(scx - 11.0, top_y - 1.0, 22.0, 22.0, fill="#FFFFFF", rx=5)
+                self.draw_logo(resolved[1], scx - 8.0, top_y + 2.0, size=16.0)
+            else:
+                self.draw_icon(icon, scx - 9.0, top_y + 1.0, size=18.0, color="#FFFFFF", stroke_width=1.6)
+            top_y += icon_block
+        ty = top_y + 11.0
+        self.text(scx, ty, overline, size=10.5, weight=600, fill=lt.spine_overline, anchor="middle")
         ty += 22.0
         for tl in title_lines:
             self.text(scx, ty, tl, size=15.0, weight=700, fill="#FFFFFF", anchor="middle")
             ty += 20.0
         if caption:
-            self.text(scx, ty - 1.0, caption, size=10.5, fill="#CBD8EC", anchor="middle", max_width=spine_w - 8)
+            self.text(scx, ty - 1.0, caption, size=10.5, fill=lt.spine_caption, anchor="middle", max_width=spine_w - 8)
 
         return (sx + spine_w + 12.0, sy, bw - spine_w - 32.0, sh)
 
@@ -1022,23 +1122,46 @@ class InfographicCanvas(DiagramEnginesMixin):
         title: str,
         items: Sequence[Any],
         cols: int = 2,
-        tone: str = "baseline",
+        tone: str = "default",
         code: Optional[str] = None,
         accent: Optional[str] = None,
         subtitle: str = "",
         flow: bool = False,
         show_badge: bool = False,
+        icon: Optional[str] = None,
+        layer_theme: Optional[str] = None,
+        tint_domain: bool = True,
     ) -> None:
-        """Draw an inner architecture sub-panel (supports clean, tinted, or top-accented domain card)."""
+        """Draw an inner architecture sub-panel (supports layer-themed, domain-tinted, or semantic panels)."""
         st = resolve_semantic(tone)
         if code and accent:
-            # Domain card style with top accent bar and solid code badge
-            self.rect(x, y, w, h, fill=SURFACES["subpanel_alt"], stroke=SURFACES["subpanel_border"], rx=8)
+            # Domain card style with top accent bar, solid code badge, and optional whisper-soft domain tint
+            if tint_domain:
+                ds = resolve_domain_surface(accent)
+                card_bg, card_bd = ds.panel_fill, ds.panel_border
+                pill_surf: Optional[Tuple[str, str, str]] = (ds.pill_fill, ds.pill_stroke, ds.pill_text)
+                pill_ic_col: Optional[str] = accent
+            else:
+                card_bg, card_bd = SURFACES["subpanel_alt"], SURFACES["subpanel_border"]
+                pill_surf = None
+                pill_ic_col = accent
+
+            self.rect(x, y, w, h, fill=card_bg, stroke=card_bd, rx=8)
             self.rect(x, y, w, 4, fill=accent, rx=2)
             bw = max(36.0, measure_text(code, 11.0, 700) + 14.0)
             self.rect(x + 10, y + 12, bw, 20, fill=accent, rx=4)
             self.text(x + 10 + bw / 2.0, y + 26, code, size=11.0, weight=700, fill="#FFFFFF", anchor="middle")
-            self.text(x + 17 + bw, y + 27, title, size=13.5, weight=700, fill=TEXT["primary"], max_width=w - bw - 26)
+
+            right_icon_w = 0.0
+            if icon and resolve_visual_mark(icon):
+                self.rect(x + w - 32.0, y + 11.0, 22.0, 22.0, fill=accent, fill_opacity=0.10, rx=5)
+                self.draw_icon(icon, x + w - 28.5, y + 14.5, size=15.0, color=accent)
+                right_icon_w = 28.0
+
+            self.text(
+                x + 17 + bw, y + 27, title, size=13.5, weight=700, fill=TEXT["primary"],
+                max_width=w - bw - 26 - right_icon_w,
+            )
             cur_y = y + 47
             if subtitle:
                 self.text(x + 10, cur_y, subtitle, size=11.0, fill=TEXT["subtle"], max_width=w - 20)
@@ -1046,26 +1169,59 @@ class InfographicCanvas(DiagramEnginesMixin):
             else:
                 cur_y -= 6
             if flow:
-                self.draw_pill_flow(x + 10, cur_y, w - 20, items, pill_h=24, gap_x=6, gap_y=6, font_size=11.5, show_badge=show_badge)
+                self.draw_pill_flow(
+                    x + 10, cur_y, w - 20, items, pill_h=24, gap_x=6, gap_y=6, font_size=11.5,
+                    show_badge=show_badge, default_surface=pill_surf, icon_color=pill_ic_col,
+                )
             else:
                 n_rows = max(1, math.ceil(len(items) / max(1, cols)))
                 avail_h = (y + h - 8.0) - cur_y
                 gap_y = 6.0 if n_rows <= 3 else 4.0
                 ph = min(24.0, max(18.0, (avail_h - gap_y * (n_rows - 1)) / n_rows))
                 fs = 11.5 if ph >= 22.0 else 10.8
-                self.draw_pill_grid(x + 10, cur_y, w - 20, items, cols=cols, pill_h=ph, gap_x=6, gap_y=gap_y, font_size=fs, show_badge=show_badge)
+                self.draw_pill_grid(
+                    x + 10, cur_y, w - 20, items, cols=cols, pill_h=ph, gap_x=6, gap_y=gap_y, font_size=fs,
+                    show_badge=show_badge, default_surface=pill_surf, icon_color=pill_ic_col,
+                )
         else:
-            # Standard or optionally tinted sub-panel
-            panel_bg = st.panel_fill if st.key != "default" else SURFACES["subpanel"]
-            panel_bd = st.panel_stroke if st.key != "default" else SURFACES["subpanel_border"]
-            title_col = st.text if st.key != "default" else TEXT["navy"]
+            # Standard, layer-themed, or explicitly tinted sub-panel
+            inferred_lt_key = layer_theme or self._find_layer_theme(x + 4.0, y + 4.0) or "navy"
+            lt = resolve_layer_theme(inferred_lt_key)
+            if st.key != "default":
+                panel_bg, panel_bd, title_col = st.panel_fill, st.panel_stroke, st.text
+                pill_surf = None
+                pill_ic_col = st.text
+            elif accent:
+                ds = resolve_domain_surface(accent)
+                panel_bg, panel_bd, title_col = ds.panel_fill, ds.panel_border, ds.pill_text
+                pill_surf = (ds.pill_fill, ds.pill_stroke, ds.pill_text)
+                pill_ic_col = accent
+            elif lt.key != "navy":
+                panel_bg, panel_bd, title_col = lt.subpanel_fill, lt.subpanel_border, lt.subpanel_title
+                pill_surf = (lt.pill_fill, lt.pill_stroke, lt.pill_text)
+                pill_ic_col = lt.spine_stops[1][1]
+            else:
+                panel_bg, panel_bd, title_col = SURFACES["subpanel"], SURFACES["subpanel_border"], TEXT["navy"]
+                pill_surf = None
+                pill_ic_col = TEXT["navy"]
+
             self.rect(x, y, w, h, fill=panel_bg, stroke=panel_bd, rx=8)
-            self.text(x + 12, y + 21, title, size=13.0, weight=700, fill=title_col, max_width=w - 24)
-            pill_y = y + 31
+            if accent:
+                self.rect(x, y, w, 3.5, fill=accent, rx=2)
+            title_x = x + 12.0
+            title_y = y + (22.0 if accent else 21.0)
+            if icon and resolve_visual_mark(icon):
+                self.draw_icon(icon, x + 12.0, title_y - 12.5, size=15.0, color=accent or title_col)
+                title_x = x + 32.0
+            self.text(title_x, title_y, title, size=13.0, weight=700, fill=title_col, max_width=w - (title_x - x) - 12.0)
+            pill_y = y + (32.0 if accent else 31.0)
             if flow:
                 pill_h = 28.0 if h >= 102 else 25.0
                 gap_y = 8.0 if h >= 102 else 7.0
-                self.draw_pill_flow(x + 12, pill_y, w - 24, items, pill_h=pill_h, gap_x=8, gap_y=gap_y, font_size=12.0, show_badge=show_badge)
+                self.draw_pill_flow(
+                    x + 12, pill_y, w - 24, items, pill_h=pill_h, gap_x=8, gap_y=gap_y, font_size=12.0,
+                    show_badge=show_badge, default_surface=pill_surf, icon_color=pill_ic_col,
+                )
             else:
                 n_rows = max(1, math.ceil(len(items) / max(1, cols)))
                 avail_h = (y + h - 8.0) - pill_y
@@ -1073,7 +1229,10 @@ class InfographicCanvas(DiagramEnginesMixin):
                 gap_y = 8.0 if (n_rows <= 2 and h >= 102) else (5.0 if n_rows == 3 else 4.0)
                 pill_h = min(base_h, max(18.0, (avail_h - gap_y * (n_rows - 1)) / n_rows))
                 fs = 12.0 if pill_h >= 24.0 else 11.0
-                self.draw_pill_grid(x + 12, pill_y, w - 24, items, cols=cols, pill_h=pill_h, gap_x=8, gap_y=gap_y, font_size=fs, show_badge=show_badge)
+                self.draw_pill_grid(
+                    x + 12, pill_y, w - 24, items, cols=cols, pill_h=pill_h, gap_x=8, gap_y=gap_y, font_size=fs,
+                    show_badge=show_badge, default_surface=pill_surf, icon_color=pill_ic_col,
+                )
 
     def draw_vertical_pillar(
         self,
@@ -1085,15 +1244,38 @@ class InfographicCanvas(DiagramEnginesMixin):
         title: str,
         caption: str,
         sections: Sequence[Dict[str, Any]],
+        theme: str = "ops",
+        icon: Optional[str] = None,
     ) -> None:
-        """Draw right-side cross-cutting vertical pillar (e.g. Ops / Security / Governance)."""
-        self.rect(x, y, w, h, fill="#FFFFFF", stroke=SURFACES["card_border"], stroke_width=1.2, rx=10, shadow=True)
-        hdr_h = 74.0
-        self.rect(x + 10, y + 10, w - 20, hdr_h, fill="url(#opsGrad)", rx=8)
+        """Draw right-side cross-cutting vertical pillar (e.g. Ops / Security / DevOps)."""
+        use_lt = theme in LAYER_THEMES and theme != "ops"
+        lt = resolve_layer_theme(theme) if use_lt else None
+        card_bd = lt.band_border if lt else SURFACES["card_border"]
+        hdr_grad = f"layerGrad_{lt.key}" if (lt and lt.key != "navy") else "opsGrad"
+        ov_col = lt.spine_overline if lt else "#93C5FD"
+        cap_col = lt.spine_caption if lt else "#CBD8EC"
+        sub_bg = lt.subpanel_fill if lt else SURFACES["subpanel"]
+        sub_bd = lt.subpanel_border if lt else SURFACES["subpanel_border"]
+        sub_title = lt.subpanel_title if lt else TEXT["navy"]
+        pill_surf: Optional[Tuple[str, str, str]] = (
+            (lt.pill_fill, lt.pill_stroke, lt.pill_text) if (lt and lt.key != "navy") else None
+        )
+        pill_ic_col = lt.spine_stops[1][1] if lt else TEXT["navy"]
+
+        self.rect(x, y, w, h, fill="#FFFFFF", stroke=card_bd, stroke_width=1.2, rx=10, shadow=True)
+        has_icon = bool(icon and resolve_visual_mark(icon))
+        hdr_h = 84.0 if has_icon else 74.0
+        self.rect(x + 10, y + 10, w - 20, hdr_h, fill=f"url(#{hdr_grad})", rx=8)
         cx = x + w / 2.0
-        self.text(cx, y + 32, overline, size=11.0, weight=600, fill="#93C5FD", anchor="middle")
-        self.text(cx, y + 55, title, size=16.0, weight=700, fill="#FFFFFF", anchor="middle", max_width=w - 28)
-        self.text(cx, y + 74, caption, size=11.0, fill="#CBD8EC", anchor="middle", max_width=w - 28)
+        if has_icon and icon:
+            self.draw_icon(icon, cx - 8.5, y + 17.0, size=17.0, color="#FFFFFF", stroke_width=1.6)
+            self.text(cx, y + 46, overline, size=10.5, weight=600, fill=ov_col, anchor="middle")
+            self.text(cx, y + 67, title, size=15.5, weight=700, fill="#FFFFFF", anchor="middle", max_width=w - 28)
+            self.text(cx, y + 84, caption, size=10.8, fill=cap_col, anchor="middle", max_width=w - 28)
+        else:
+            self.text(cx, y + 32, overline, size=11.0, weight=600, fill=ov_col, anchor="middle")
+            self.text(cx, y + 55, title, size=16.0, weight=700, fill="#FFFFFF", anchor="middle", max_width=w - 28)
+            self.text(cx, y + 74, caption, size=11.0, fill=cap_col, anchor="middle", max_width=w - 28)
 
         # Distribute remaining height proportionally by item counts
         avail_h = h - hdr_h - 32.0 - 10.0 * max(0, len(sections) - 1)
@@ -1102,21 +1284,29 @@ class InfographicCanvas(DiagramEnginesMixin):
         cy = y + hdr_h + 22.0
         for sec, wt in zip(sections, weights):
             sh = avail_h * (wt / total_wt)
-            self.rect(x + 10, cy, w - 20, sh, fill=SURFACES["subpanel"], stroke=SURFACES["subpanel_border"], rx=8)
-            self.text(x + 20, cy + 24, str(sec["title"]), size=12.5, weight=700, fill=TEXT["navy"], max_width=w - 40)
-            self.line(x + 20, cy + 34, x + w - 20, cy + 34, stroke=SURFACES["divider_dashed"], stroke_dasharray="3 2")
+            self.rect(x + 10, cy, w - 20, sh, fill=sub_bg, stroke=sub_bd, rx=8)
+            sec_tx = x + 20.0
+            sec_icon = sec.get("icon") or sec.get("logo")
+            if sec_icon and resolve_visual_mark(str(sec_icon)):
+                self.draw_icon(str(sec_icon), x + 19.0, cy + 12.0, size=14.0, color=sub_title)
+                sec_tx = x + 38.0
+            self.text(sec_tx, cy + 23.5, str(sec["title"]), size=12.5, weight=700, fill=sub_title, max_width=(x + w - 18.0) - sec_tx)
+            self.line(x + 20, cy + 33, x + w - 20, cy + 33, stroke=SURFACES["divider_dashed"], stroke_dasharray="3 2")
 
             items = sec.get("items", [])
             n_items = len(items)
             if n_items:
-                area_top = cy + 44
-                area_h = sh - 54
-                pill_h = min(36.0, max(24.0, (area_h - 10.0 * (n_items - 1)) / n_items))
-                step = (area_h - pill_h * n_items) / (n_items + 1)
+                area_top = cy + 41
+                area_h = sh - 49
+                pill_h = min(34.0, max(23.0, (area_h - 8.0 * (n_items - 1)) / n_items))
+                step = max(4.0, (area_h - pill_h * n_items) / (n_items + 1))
                 py = area_top + step
                 for raw_item in items:
-                    label, status, badge = self._normalize_pill_item(raw_item, False)
-                    self.draw_pill(x + 20, py, w - 40, label, status=status, h=pill_h, badge_text=badge, font_size=12.0, rx=6)
+                    label, status, badge, it_icon = self._normalize_pill_item(raw_item, False)
+                    self.draw_pill(
+                        x + 18, py, w - 36, label, status=status, h=pill_h, badge_text=badge,
+                        font_size=11.8, rx=6, icon=it_icon, default_surface=pill_surf, icon_color=pill_ic_col,
+                    )
                     py += pill_h + step
             cy += sh + 10.0
 
@@ -2032,6 +2222,14 @@ class InfographicCanvas(DiagramEnginesMixin):
         for off, col in self.theme.layer_stops:
             lines.append(f'    <stop offset="{off}" stop-color="{col}"/>')
         lines.append("  </linearGradient>")
+
+        for lt_key, lt in LAYER_THEMES.items():
+            if lt_key == "navy":
+                continue
+            lines.append(f'  <linearGradient id="layerGrad_{lt_key}" x1="0%" y1="0%" x2="0%" y2="100%">')
+            for off, col in lt.spine_stops:
+                lines.append(f'    <stop offset="{off}" stop-color="{col}"/>')
+            lines.append("  </linearGradient>")
 
         lines.append('  <linearGradient id="opsGrad" x1="0%" y1="0%" x2="0%" y2="100%">')
         for off, col in self.theme.ops_stops:

@@ -33,9 +33,11 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from design_tokens import get_approved_palette  # noqa: E402
+from icon_library import get_brand_logo_colors  # noqa: E402
 from infographic_kit import measure_text  # noqa: E402
 
 HEX_RE = re.compile(r"#[0-9a-fA-F]{6}\b")
+LOGO_GROUP_RE = re.compile(r'<g\b[^>]*\bdata-logo="[^"]+"[^>]*>.*?</g>', re.DOTALL)
 
 
 @dataclass
@@ -117,11 +119,19 @@ def audit_svg(svg_path: Path) -> AuditReport:
     if "cardShadow" not in def_ids:
         report.warnings.append("Missing signature drop shadow `cardShadow`.")
 
-    # 3. Palette compliance check
+    # 3. Palette compliance check (brand logo colors allowed strictly inside <g data-logo="...">)
     approved = get_approved_palette()
-    found_hex = {m.group(0).lower() for m in HEX_RE.finditer(raw)}
-    rogue = sorted(c for c in found_hex if c not in approved)
+    brand_allowed = approved | get_brand_logo_colors()
+    non_logo_raw = LOGO_GROUP_RE.sub("", raw)
+    found_non_logo = {m.group(0).lower() for m in HEX_RE.finditer(non_logo_raw)}
+    rogue = sorted(c for c in found_non_logo if c not in approved)
+    for m_grp in LOGO_GROUP_RE.finditer(raw):
+        for m_hex in HEX_RE.finditer(m_grp.group(0)):
+            hx = m_hex.group(0).lower()
+            if hx not in brand_allowed and hx not in rogue:
+                rogue.append(hx)
     if rogue:
+        rogue = sorted(set(rogue))
         report.rogue_colors = rogue
         report.warnings.append(
             f"Off-palette hex colors detected ({len(rogue)}): {', '.join(rogue[:8])}"
@@ -129,89 +139,90 @@ def audit_svg(svg_path: Path) -> AuditReport:
         )
 
     # 4. Collect rects & check bounds + text overflow + text-to-text collisions
+    #    Skip descending into scaled local-coordinate <g data-icon / data-logo> groups.
     rects: List[Tuple[float, float, float, float]] = []
     text_boxes: List[Tuple[float, float, float, float, str]] = []
     out_of_bounds = 0
     tiny_fonts = 0
     overflow_hits: List[str] = []
 
-    for el in root.iter():
-        tag = _strip_ns(el.tag)
+    def _walk(node: ET.Element) -> None:
+        nonlocal out_of_bounds, tiny_fonts
+        tag = _strip_ns(node.tag)
+        if tag == "g" and ("data-icon" in node.attrib or "data-logo" in node.attrib):
+            return
         if tag == "rect":
-            rx = _parse_float(el.attrib.get("x"), 0.0)
-            ry = _parse_float(el.attrib.get("y"), 0.0)
-            rw = _parse_float(el.attrib.get("width"), 0.0)
-            rh = _parse_float(el.attrib.get("height"), 0.0)
-            # Ignore tiny icon rects inside translated <g>
+            rx = _parse_float(node.attrib.get("x"), 0.0)
+            ry = _parse_float(node.attrib.get("y"), 0.0)
+            rw = _parse_float(node.attrib.get("width"), 0.0)
+            rh = _parse_float(node.attrib.get("height"), 0.0)
             if rw > 0 and rh > 0:
                 if rx < -2 or ry < -2 or rx + rw > w + 2 or ry + rh > h + 2:
                     out_of_bounds += 1
-                # Track non-canvas rects for text-container containment check
                 if not (rx == 0 and ry == 0 and abs(rw - w) < 2 and abs(rh - h) < 2):
                     rects.append((rx, ry, rw, rh))
                     report.rect_count += 1
                     if ry + rh > report.max_content_y:
                         report.max_content_y = ry + rh
-                    if el.attrib.get("filter") == "url(#cardShadow)" and rw >= 200 and rh >= 50:
+                    if node.attrib.get("filter") == "url(#cardShadow)" and rw >= 200 and rh >= 50:
                         report.major_cards.append((rx, ry, rw, rh))
 
         elif tag == "text":
-            txt = "".join(el.itertext()).strip()
-            if not txt:
-                continue
-            report.text_count += 1
-            tx = _parse_float(el.attrib.get("x"), 0.0)
-            ty = _parse_float(el.attrib.get("y"), 0.0)
-            fs = _parse_float(el.attrib.get("font-size"), 12.0)
-            fw = int(_parse_float(el.attrib.get("font-weight"), 400))
-            anchor = el.attrib.get("text-anchor", "start")
-            ff = el.attrib.get("font-family", "")
+            txt = "".join(node.itertext()).strip()
+            if txt:
+                report.text_count += 1
+                tx = _parse_float(node.attrib.get("x"), 0.0)
+                ty = _parse_float(node.attrib.get("y"), 0.0)
+                fs = _parse_float(node.attrib.get("font-size"), 12.0)
+                fw = int(_parse_float(node.attrib.get("font-weight"), 400))
+                anchor = node.attrib.get("text-anchor", "start")
+                ff = node.attrib.get("font-family", "")
 
-            if fs < report.min_font:
-                report.min_font = fs
-            if fs > report.max_font:
-                report.max_font = fs
-            if ty + 4 > report.max_content_y:
-                report.max_content_y = ty + 4
+                if fs < report.min_font:
+                    report.min_font = fs
+                if fs > report.max_font:
+                    report.max_font = fs
+                if ty + 4 > report.max_content_y:
+                    report.max_content_y = ty + 4
 
-            if fs < 9.5:
-                tiny_fonts += 1
-            if ff and "PingFang SC" not in ff and "SF Mono" not in ff:
-                report.warnings.append(f"Non-standard font-family on '{txt[:16]}': {ff}")
+                if fs < 9.5:
+                    tiny_fonts += 1
+                if ff and "PingFang SC" not in ff and "SF Mono" not in ff:
+                    report.warnings.append(f"Non-standard font-family on '{txt[:16]}': {ff}")
 
-            tw = measure_text(txt, fs, fw)
-            if anchor == "middle":
-                x_left, x_right = tx - tw / 2.0, tx + tw / 2.0
-            elif anchor == "end":
-                x_left, x_right = tx - tw, tx
-            else:
-                x_left, x_right = tx, tx + tw
+                tw = measure_text(txt, fs, fw)
+                if anchor == "middle":
+                    x_left, x_right = tx - tw / 2.0, tx + tw / 2.0
+                elif anchor == "end":
+                    x_left, x_right = tx - tw, tx
+                else:
+                    x_left, x_right = tx, tx + tw
 
-            if x_left < -2 or x_right > w + 2 or ty < 0 or ty > h + 2:
-                out_of_bounds += 1
-                overflow_hits.append(f"Canvas edge: '{txt[:18]}' [{x_left:.0f}..{x_right:.0f}] vs W={w:.0f}")
-                continue
-            text_boxes.append((x_left, ty - fs * 0.85, x_right, ty + fs * 0.15, txt))
+                if x_left < -2 or x_right > w + 2 or ty < 0 or ty > h + 2:
+                    out_of_bounds += 1
+                    overflow_hits.append(f"Canvas edge: '{txt[:18]}' [{x_left:.0f}..{x_right:.0f}] vs W={w:.0f}")
+                else:
+                    text_boxes.append((x_left, ty - fs * 0.85, x_right, ty + fs * 0.15, txt))
+                    cy = ty - fs * 0.35
+                    candidates = [
+                        r for r in rects
+                        if r[0] - 2 <= tx <= r[0] + r[2] + 2
+                        and r[1] - 2 <= cy <= r[1] + r[3] + 2
+                        and r[2] >= 24
+                        and r[3] >= 16
+                    ]
+                    if candidates:
+                        bx, by, bw, bh = min(candidates, key=lambda r: r[2] * r[3])
+                        if bw > 14 and (x_left < bx - 6 or x_right > bx + bw + 6):
+                            if bh <= 48 and bw < w * 0.6:
+                                overflow_hits.append(
+                                    f"Pill/box tight fit: '{txt[:20]}' est={tw:.0f}px in box_w={bw:.0f}px"
+                                )
 
-            # Find tightest preceding rect containing text anchor center
-            cy = ty - fs * 0.35
-            candidates = [
-                r for r in rects
-                if r[0] - 2 <= tx <= r[0] + r[2] + 2
-                and r[1] - 2 <= cy <= r[1] + r[3] + 2
-                and r[2] >= 24
-                and r[3] >= 16
-            ]
-            if candidates:
-                # Tightest enclosing box by area
-                bx, by, bw, bh = min(candidates, key=lambda r: r[2] * r[3])
-                # Skip tiny accent strips (<=10px) or full-canvas wrappers
-                if bw > 14 and (x_left < bx - 6 or x_right > bx + bw + 6):
-                    # Verify this isn't a section/group heading sitting next to a small icon/pip
-                    if bh <= 48 and bw < w * 0.6:
-                        overflow_hits.append(
-                            f"Pill/box tight fit: '{txt[:20]}' est={tw:.0f}px in box_w={bw:.0f}px"
-                        )
+        for child in node:
+            _walk(child)
+
+    _walk(root)
 
     # 5. Pairwise text-to-text collision detection
     text_overlaps: List[str] = []

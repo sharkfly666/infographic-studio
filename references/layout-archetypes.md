@@ -48,7 +48,9 @@ Every infographic request maps cleanly to one of these 14 proven structural blue
 +-----------------------------------------------------------------------+
 ```
 - **Golden Proportion**: Main layered stack `1314px` + gap `14px` + right vertical pillar `224px` = `1552px` (`1600 - 48`).
-- **Default Style**: Keep module pills in clean unified `default` (`#EEF4FB`) and omit a status legend unless the user explicitly provides module statuses! Use tinted sub-panels (`tone="amber"` / `tone="violet"`) sparingly only to call out a spotlight zone (e.g. AI platform).
+- **Harmonious Layer & Module Color Separation**: Give each horizontal layer a distinct, low-saturation `LAYER_THEMES` preset (`sky` for presentation/channels, `blue` for core services/microservices, `indigo` for AI/data storage, `teal` for gateway/mesh) and the right vertical pillar `theme="slate"`. Inside core service/compute layers, pass `code` + `accent` so each domain card receives a whisper-soft pastel wash (`DOMAIN_SURFACE_MAP`) with crisp `#FFFFFF` chips.
+- **Icons & Official Tech Stack Logos**: Add client/role icons (`pc`, `mobile`, `wechat`, `miniprogram`, `html5`, `sdk`, `dashboard`, `partner`, `shield`) to actor strips, layer spines, sub-panels, and pills. For **Technical Architecture** diagrams, attach official logos from `TECH_LOGOS` (`react`, `vue`, `ios`, `android`, `harmonyos`, `nginx`, `apisix`, `istio`, `java`, `spring`, `go`, `python`, `kafka`, `redis`, `postgresql`, `milvus`, `kubernetes`, `docker`, `prometheus`, `grafana`, etc.) in pills and in `draw_dark_footer(..., tech_items=[...])`.
+- **Default Pure-Structural Discipline**: Keep status pills off and `legend=None` unless the user explicitly provides status/priority dimensions!
 
 ### 2. Module / Capability Matrix (`module-matrix`)
 ```text

@@ -43,8 +43,9 @@ Locks domain/subsystem colors across a multi-diagram suite.
 - `badges`: `[{"text": "9 大业务域", "color": "#3B82F6"}, {"text": "4 横 + 1 纵", "color": "#0EA5E9"}]`
 - `counters` *(opt-in only when user specifies categories)*: `[{"text": "P0 12", "status": "rose"}, {"text": "已完成 18", "status": "emerald"}]`
 
-### `c.draw_dark_footer(title, body, legend=None, legend_label="图例：", height=72) -> next_y`
+### `c.draw_dark_footer(title, body="", legend=None, legend_label="图例：", height=72, tech_items=None) -> next_y`
 - `legend`: `None` by default (pure structural mode). When semantic tones are used, always pass explicit `(tone, label)` tuples matching user data: `[("emerald", "已完成"), ("amber", "进行中"), ("default", "规划中")]`.
+- `tech_items`: optional horizontal row of dark-mode official tech-logo chips with crisp white logo plates, e.g. `[{"label": "Kubernetes", "logo": "kubernetes"}, {"label": "Docker", "logo": "docker"}, {"label": "Redis", "logo": "redis"}]`.
 
 ### `c.draw_footnote(left_text, right_text="") -> next_y`
 
@@ -53,9 +54,9 @@ Locks domain/subsystem colors across a multi-diagram suite.
 ## 3. Pills & Chips
 
 Every pill accepts items in 3 flexible formats:
-- `"标准模块"` *(defaults to clean neutral `default` tone — use this unless user asks for color-coded categories!)*
-- `("重点模块", "rose")` or `("高优模块", "rose", "P0")` *(opt-in tone + optional explicit mini-badge)*
-- `{"label": "某模块", "status": "emerald", "badge": "已完成"}`
+- `"标准模块"` *(defaults to clean neutral `default` tone — or crisp white hue-bordered chip inside a color-themed layer/domain panel!)*
+- `("重点模块", "rose")` or `("高优模块", "rose", "P0")` or `("移动端 App", "default", None, "mobile")` *(opt-in tone + optional mini-badge + optional icon)*
+- `{"label": "微信小程序", "logo": "miniprogram"}` or `{"label": "PC Web 门户", "icon": "pc"}` or `{"label": "某模块", "status": "emerald", "badge": "已完成", "icon": "check"}`
 
 | Method | Behavior |
 |---|---|
@@ -77,17 +78,20 @@ c.draw_kpi_strip([
 ```
 
 ### `c.draw_actor_strip(actors, main_w=None, right_actor=None, right_w=224, height=52, arrow_len=15) -> next_y`
-- `actors`: `[{"title": "个人终端用户", "sub": "Web / 小程序 / 移动 App", "color": "#2563EB"}, ...]`
+- `actors`: `[{"title": "个人终端用户", "sub": "PC Web / App / 微信 / 小程序", "color": "#0284C7", "icon": "users", "channel_icons": ["pc", "mobile", "wechat", "miniprogram"]}, ...]`
+  - `icon` *(optional)*: renders a soft-tinted `30×30` icon badge on the left.
+  - `channel_icons` *(optional)*: renders a mini row of 2–4 crisp `14px` device/tech icons on the top-right.
 
-### `c.draw_layer_band(y, h, overline, title_lines, caption="", x=None, w=None, spine_w=114) -> (ix, iy, iw, ih)`
-Draws horizontal layer container + left `layerGrad` spine; returns inner box for `draw_sub_panel(...)`.
+### `c.draw_layer_band(y, h, overline, title_lines, caption="", x=None, w=None, spine_w=114, theme="navy", icon=None) -> (ix, iy, iw, ih)`
+Draws horizontal layer container + color-themed spine (`theme`: `"navy"`, `"sky"`, `"blue"`, `"indigo"`, `"teal"`, `"emerald"`, `"slate"`, `"amber"`) with optional top spine `icon`. Nested `draw_sub_panel(...)` calls inside this band automatically inherit the harmonious layer wash and crisp white chips.
 
-### `c.draw_sub_panel(x, y, w, h, title, items, cols=2, tone="default", code=None, accent=None, subtitle="", flow=False, show_badge=False)`
-- Pass `code="D01", accent="#2563EB"` for top-accented domain card style.
-- Omit `code` and leave `tone="default"` for clean structural sub-panels (or opt-in `tone="amber"|"rose"|"emerald"|"violet"` only when highlighting a specific category).
+### `c.draw_sub_panel(x, y, w, h, title, items, cols=2, tone="default", code=None, accent=None, subtitle="", flow=False, show_badge=False, icon=None, layer_theme=None, tint_domain=True)`
+- Pass `code="D01", accent="#1D4ED8", icon="cart"` for a top-accented domain card with whisper-soft domain tint (`tint_domain=True`) and top-right icon badge.
+- Omit `code` for a clean sub-panel that automatically inherits its enclosing `draw_layer_band(..., theme=...)` palette (or override with `layer_theme="teal"` / `accent="..."` / `icon="web"`).
 
-### `c.draw_vertical_pillar(x, y, w, h, overline, title, caption, sections)`
-- `sections`: `[{"title": "可观测与监控", "items": ["链路追踪", "态势拓扑", "自动巡检"]}]`
+### `c.draw_vertical_pillar(x, y, w, h, overline, title, caption, sections, theme="ops", icon=None)`
+- `theme`: `"ops"` (classic) or any `LAYER_THEMES` key (e.g., `"slate"`, `"teal"`, `"indigo"`).
+- `sections`: `[{"title": "监控与可观测", "icon": "eye", "items": [{"label": "Prometheus", "logo": "prometheus"}, ...]}]`
 
 ### `c.draw_domain_card(x, y, w, h, code, title, groups, count_label=None, accent=None, footer_meta="", show_badge=False)`
 Companion height helper: `c.measure_domain_card_height(w, groups, has_footer=True, show_badge=False)`.
@@ -139,8 +143,18 @@ General-purpose white elevated container for custom compositions.
 - `tracks`: `[{"label": "核心交易", "sub": "D01 / D02", "color": "#1D4ED8", "items": [{"start": 0.0, "end": 1.5, "label": "...", "status": "new", "milestone": True}]}]`
 
 ### `c.draw_topology_node(x, y, w, h, title, subtitle="", badge="", accent="#2563EB", icon=None, status=None) -> ports`
-Returns `{"top": (x,y), "bottom": (x,y), "left": (x,y), "right": (x,y)}`.
-Available icons (`ICON_PATHS`): `server`, `cloud`, `shield`, `database`, `cpu`, `users`, `chart`, `layers`, `check`, `alert`, `clock`, `rocket`, `target`, `doc`, `link`.
+Returns `{"top": (x,y), "bottom": (x,y), "left": (x,y), "right": (x,y)}`. `icon` accepts ANY monochrome UI icon OR official multi-color tech logo from `scripts/icon_library.py`!
+
+### `c.draw_icon(name, x, y, size=16.0, color=TEXT["navy"])` & `c.draw_logo(name, x, y, size=16.0)`
+- **UI & Channel Icons (`UI_ICONS`, 36 marks)**: `pc` (`desktop`/`monitor`), `web` (`browser`), `globe`, `mobile` (`phone`/`app`), `tablet`, `sdk` (`code`), `dashboard`, `layout`, `ai` (`bot`/`sparkle`), `gateway` (`api`), `queue` (`stream`), `cart` (`order`), `wallet` (`pay`), `megaphone` (`marketing`), `headset` (`support`), `partner` (`building`), `lock` (`key`), `eye` (`observe`), `settings` (`wrench`), `search` (`graph`), `bell` (`notify`), `cube`, `bolt`, `server`, `cloud`, `shield`, `database`, `cpu`, `users`, `chart`, `layers`, `check`, `alert`, `clock`, `rocket`, `target`, `doc`, `link`.
+- **Official Tech Stack & Platform Logos (`TECH_LOGOS`, 50+ marks)**:
+  - *Channels & Frontend*: `wechat` (`wx`), `miniprogram` (`mp`), `ios` (`apple`), `android`, `harmonyos`, `html5` (`h5`), `react`, `vue`, `typescript` (`ts`), `nextjs`, `flutter`, `vite`
+  - *Backend & RPC*: `java`, `spring` (`springboot`), `go` (`golang`), `python` (`py`), `nodejs` (`node`), `rust`, `grpc`, `graphql`
+  - *Gateway & Mesh*: `nginx`, `kong`, `apisix`, `istio`, `envoy`, `nacos`
+  - *Messaging & Streaming*: `kafka`, `rocketmq` (`rmq`), `rabbitmq`, `flink`, `spark`
+  - *Databases & Search*: `postgresql` (`pg`), `mysql`, `redis`, `mongodb`, `elasticsearch` (`es`), `clickhouse`, `milvus`, `minio`
+  - *Cloud-Native & DevOps*: `kubernetes` (`k8s`), `docker`, `helm`, `terraform`, `linux`, `prometheus`, `grafana`, `opentelemetry` (`otel`), `jenkins`, `gitlab`, `github`
+  - *AI / LLM*: `pytorch`, `langchain`, `openai`, `llm`, `vllm`, `mcp`
 
 ### `c.draw_connector(p1, p2, color="#2563EB", arrow="arrBlue", style="bezier"|"elbow"|"straight", label="", dashed=False)`
 Available arrows: `arrNavy`, `arrSlate`, `arrBlue`, `arrSky`, `arrTeal`, `arrGreen`, `arrIndigo`, `arrAmber`, `arrRed`.

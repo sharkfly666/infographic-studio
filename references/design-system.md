@@ -77,20 +77,38 @@ The signature look balances **boardroom authority** with **effortless scannabili
 | `violet` (`indigo`/`ai`/`collab`) | Intelligence / collaboration / governance | `#EEF2FF` | `#C7D2FE` | `#3730A3` | `#6366F1` | `#F5F7FF` |
 | `teal` (`eco`/`cyan`) | Ecosystem / integration / data flow | `#F0FDFA` | `#99F6E4` | `#115E59` | `#0D9488` | `#F0FDFA` |
 
-### 3.4 Domain / Subsystem Accent Cycle (`DOMAIN_ACCENTS`)
-Assigned deterministically by `SeriesRegistry`:
-1. `#1D4ED8` Royal Blue
-2. `#0284C7` Sky Blue
-3. `#0D9488` Teal
-4. `#0F766E` Deep Pine Teal
-5. `#4F46E5` Indigo
-6. `#2563EB` Cobalt Blue
-7. `#0369A1` Ocean Blue
-8. `#1E40AF` Deep Navy Blue
-9. `#334155` Executive Slate
-10. `#7C3AED` Deep Violet *(>9 domains)*
-11. `#047857` Forest Emerald *(>10 domains)*
-12. `#B45309` Warm Ochre *(>11 domains)*
+### 3.4 Domain / Subsystem Accent Cycle (`DOMAIN_ACCENTS`) & Subtle Pastel Surface Companions (`DOMAIN_SURFACE_MAP`)
+Assigned deterministically by `SeriesRegistry`. Each domain accent pairs with a frozen whisper-soft pastel card wash (~97% lightness), matching hairline border, and crisp `#FFFFFF` inner chips via `resolve_domain_surface(accent)`:
+1. `#1D4ED8` Royal Blue *(panel `#F4F8FF`)*
+2. `#0284C7` Cerulean Sky *(panel `#F2FAFF`)*
+3. `#0D9488` Teal *(panel `#F2FBF9`)*
+4. `#047857` Deep Forest Emerald *(panel `#F3FBF7`)*
+5. `#4F46E5` Indigo *(panel `#F6F6FF`)*
+6. `#6D28D9` Muted Violet *(panel `#F8F5FF`)*
+7. `#0369A1` Ocean Steel *(panel `#F3F9FD`)*
+8. `#B45309` Warm Bronze Ochre *(panel `#FCF9F2`)*
+9. `#334155` Executive Slate *(panel `#F7F9FC`)*
+10. `#0F766E` Deep Pine Teal *(>9 domains)*
+11. `#2563EB` Cobalt Blue *(>10 domains)*
+12. `#1E40AF` Deep Navy Blue *(>11 domains)*
+
+### 3.5 Harmonious Architectural Layer Themes (`LAYER_THEMES`)
+Used by `draw_layer_band(..., theme=...)` and `draw_vertical_pillar(..., theme=...)` to differentiate horizontal/vertical architecture layers cleanly without visual chaos or neon clashes. Nested `draw_sub_panel()` calls auto-inherit their enclosing layer theme and render crisp `#FFFFFF` hue-bordered chips so icons and official tech stack logos pop clearly:
+
+| Theme Key | Best Architectural Role | Spine Gradient | Sub-Panel Wash | Pill Style |
+|---|---|---|---|---|
+| `navy` | Classic default (backward-compatible) | `#1D3F6E → #2A5894` | `#F8FBFF` | `#EEF4FB` |
+| `sky` | Presentation / Multi-Channel Access / Frontend | `#0369A1 → #0284C7` | `#F4FAFF` | `#FFFFFF` (`#B8DBF2`) |
+| `blue` | Core Business Services / Microservice Compute | `#1E40AF → #2563EB` | `#F5F8FF` | `#FFFFFF` (`#C3D6F7`) |
+| `indigo` | AI / LLM Orchestration / Data & Vector Storage | `#4338CA → #4F46E5` | `#F7F7FF` | `#FFFFFF` (`#CFD2F6`) |
+| `teal` | Open API Gateway / Service Mesh / Integration Bus | `#0F766E → #0D9488` | `#F2FBF9` | `#FFFFFF` (`#B2DFD8`) |
+| `emerald` | Ecosystem / Persistence / Fulfillment Layer | `#047857 → #059669` | `#F3FBF7` | `#FFFFFF` (`#B3DFCA`) |
+| `slate` | Vertical Pillar: Ops / SRE / DevOps / Zero-Trust | `#1E293B → #334155` | `#F7F9FC` | `#FFFFFF` (`#CBD5E1`) |
+| `amber` | Optional: Governance / Risk / FinOps Spotlight | `#92400E → #B45309` | `#FCF9F2` | `#FFFFFF` (`#E6CF9E`) |
+
+### 3.6 Vector Icon & Official Tech Stack Logo Policy (`scripts/icon_library.py`)
+- **UI & Client Channel Icons (`UI_ICONS`, 36 marks)**: Monochrome 16×16 stroke icons that automatically inherit their enclosing layer or domain accent color (`pc`, `web`, `globe`, `mobile`, `tablet`, `sdk`, `dashboard`, `layout`, `ai`, `gateway`, `queue`, `cart`, `wallet`, `megaphone`, `headset`, `partner`, `lock`, `eye`, `settings`, `search`, `bell`, `cube`, `bolt`, plus classic `server`, `cloud`, `shield`, `database`, `cpu`, `users`, `chart`, `layers`, `check`, `alert`, `clock`, `rocket`, `target`, `doc`, `link`).
+- **Official Tech Stack & Platform Logos (`TECH_LOGOS`, 50+ marks)**: Pure offline 24×24 vector brand marks rendered inside `<g data-logo="...">` on crisp white chips/plates so brand colors remain authentic without leaking into structural chrome (`render_and_verify.py --strict` audits non-logo colors strictly against `get_approved_palette()` and logo colors strictly against `get_brand_logo_colors()`).
 
 ---
 

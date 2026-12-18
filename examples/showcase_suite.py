@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Generic, Public-Safe Showcase Suite for Infographic Studio (Complete 13-Diagram Gallery).
+"""Generic, Public-Safe Showcase Suite for Infographic Studio (Complete 14-Diagram Gallery).
 
-Generates 13 publication-grade infographics for a fictional cloud-native enterprise
+Generates 14 publication-grade infographics for a generic cloud-native enterprise
 platform ("Enterprise Cloud-Native Platform") using a shared SeriesRegistry
-covering 100% of all 14 supported archetypes and SDK primitives:
-  01. 01_system_architecture        — Layered Architecture (Pure Structural 4H + 1V + Dark Footer)
+covering 100% of all 14 supported archetypes, harmonious layer/domain coloring,
+client channel icons, and official tech stack vector logos:
+  01. 01_system_architecture        — Layered System Architecture (Harmonious Layer/Domain Colors + Channel Icons)
   02. 02_resource_dashboard         — KPI & Resource Allocation Dashboard (KPI + H-Bar + Donut + Table)
   03. 03_delivery_roadmap           — Phased Delivery Roadmap & As-Is/To-Be Evolution Comparison
-  04. 04_ai_pipeline_topology       — Multi-Zone AI & Data Topology + 4-Layer Guardrails + SLA Rules
+  04. 04_ai_pipeline_topology       — Multi-Zone AI & Data Topology + Tech Stack Logos + 4-Layer Guardrails
   05. 05_sequence_diagram           — UML / System Interaction Sequence Diagram (ALT/Self-Call/SLA)
   06. 06_decision_flowchart         — Conditional Branching & Release Decision Flowchart
   07. 07_cross_swimlane_bpmn        — BPMN Cross-Lane Collaborative Swimlane Flowchart
@@ -17,6 +18,7 @@ covering 100% of all 14 supported archetypes and SDK primitives:
   11. 11_swimlane_governance        — End-to-End Business Swimlanes + Defense Stack + Boundary Rulings
   12. 12_org_wbs_tree_tb            — Top-Down Organization & Engineering Delivery Tree (TB)
   13. 13_comparison_hybrid_onepager — Multi-Scheme Architecture Comparison & Hybrid Executive One-Pager
+  14. 14_technical_architecture     — Cloud-Native Technical Architecture (Layer Coloring + 35+ Official Tech Logos)
 
 Run:
   python3 showcase_suite.py
@@ -72,139 +74,243 @@ def gen_01_system_architecture(reg: SeriesRegistry) -> Path:
     right_w = 224.0
     c.draw_actor_strip(
         actors=[
-            {"title": "个人终端用户", "sub": "Web / 移动 App / 小程序 / H5", "color": "#2563EB"},
-            {"title": "内部运营与客服", "sub": "运营工作台 / 经营大屏 / 智能工单", "color": "#0284C7"},
-            {"title": "合作伙伴与供应商", "sub": "多租户门户 / 商品同步 / 对账结算", "color": "#0D9488"},
-            {"title": "外部企业生态", "sub": "OpenAPI / Webhook / 第三方集成", "color": "#6366F1"},
+            {
+                "title": "个人终端用户",
+                "sub": "PC Web / App / 微信 / 小程序",
+                "color": "#0284C7",
+                "icon": "users",
+                "channel_icons": ["pc", "mobile", "wechat", "miniprogram"],
+            },
+            {
+                "title": "内部运营与客服",
+                "sub": "PC 工作台 / 经营大屏 / 工单",
+                "color": "#1D4ED8",
+                "icon": "pc",
+                "channel_icons": ["dashboard", "headset"],
+            },
+            {
+                "title": "合作伙伴与供应商",
+                "sub": "多租户门户 / 商品同步 / 结算",
+                "color": "#0D9488",
+                "icon": "partner",
+            },
+            {
+                "title": "外部企业生态",
+                "sub": "OpenAPI / Webhook / 第三方集成",
+                "color": "#4F46E5",
+                "icon": "cloud",
+            },
         ],
         main_w=main_w,
-        right_actor={"title": "SRE 与安全团队", "sub": "可观测性 / 容灾演练 / 合规审计", "color": "#334155"},
+        right_actor={
+            "title": "SRE 与安全团队",
+            "sub": "可观测 / 容灾演练 / 合规",
+            "color": "#334155",
+            "icon": "shield",
+        },
         right_w=right_w,
     )
 
     top_layers_y = c.cursor_y
 
-    # LAYER 01
-    l1_h = 124.0
+    # LAYER 01 — Sky Theme (Multi-Channel Presentation & Client Touchpoints)
+    l1_h = 128.0
     ix, iy, iw, ih = c.draw_layer_band(
-        top_layers_y, l1_h, "LAYER 01", ["应用展现层"], "多端触点与门户", w=main_w
+        top_layers_y, l1_h, "LAYER 01", ["应用展现层"], "多端触点与门户",
+        w=main_w, theme="sky", icon="mobile",
     )
-    (p1x, p1w), (p2x, p2w), (p3x, p3w) = c.col_rects([1.6, 1.05, 0.92], gap=12.0, x=ix, width=iw)
+    (p1x, p1w), (p2x, p2w), (p3x, p3w) = c.col_rects([1.68, 1.0, 0.96], gap=12.0, x=ix, width=iw)
     c.draw_sub_panel(
         p1x, iy, p1w, ih, "多端消费者触点（D01）",
-        ["Web 旗舰门户", "iOS / Android App", "轻量小程序矩阵", "嵌入式 SDK 触点", "多语言国际站"],
+        [
+            {"label": "PC Web 门户", "icon": "pc"},
+            {"label": "iOS / Android App", "icon": "mobile"},
+            {"label": "微信服务号", "logo": "wechat"},
+            {"label": "微信小程序", "logo": "miniprogram"},
+            {"label": "移动 H5 触点", "logo": "html5"},
+            {"label": "嵌入式 SDK", "icon": "sdk"},
+        ],
         cols=3,
+        icon="web",
     )
     c.draw_sub_panel(
         p2x, iy, p2w, ih, "交互体验与搭建前台（D02）",
-        ["动态专题页", "低代码活动页", "智能导览面板", "行业模板中心"],
+        [
+            {"label": "动态专题页", "icon": "web"},
+            {"label": "低代码活动页", "icon": "layout"},
+            {"label": "智能导览面板", "icon": "ai"},
+            {"label": "行业模板中心", "icon": "cube"},
+        ],
         cols=2,
+        icon="layout",
     )
     c.draw_sub_panel(
         p3x, iy, p3w, ih, "企业管理门户（D06 / D04）",
-        ["统一运营工作台", "实时决策大屏", "合作伙伴控制台"],
+        [
+            {"label": "PC 运营工作台", "icon": "pc"},
+            {"label": "实时决策大屏", "icon": "dashboard"},
+            {"label": "伙伴控制台", "icon": "partner"},
+            {"label": "多语言国际站", "icon": "globe"},
+        ],
         cols=2,
+        icon="dashboard",
     )
 
-    # LAYER 02
+    # LAYER 02 — Royal Blue Spine + 6 Harmoniously Tinted Domain Cards (D01-D06)
     l2_y = top_layers_y + l1_h + 14.0
-    l2_h = 332.0
+    l2_h = 336.0
     ix, iy, iw, ih = c.draw_layer_band(
-        l2_y, l2_h, "LAYER 02", ["核心业务", "服务层"], "6 大核心领域中台", w=main_w
+        l2_y, l2_h, "LAYER 02", ["核心业务", "服务层"], "6 大核心领域中台",
+        w=main_w, theme="blue", icon="layers",
     )
-    row_h1 = 152.0
-    row_h2 = 148.0
+    row_h1 = 154.0
+    row_h2 = 150.0
     c_spans = c.col_rects([1, 1, 1], gap=12.0, x=ix, width=iw)
     domains_r1 = [
-        ("D01", "核心交易与订单服务", "交易闭环：账户 / 商品目录 / 购物车 / 订单 / 混合支付",
+        ("D01", "核心交易与订单服务", "cart", "交易闭环：账户 / 商品目录 / 购物车 / 订单 / 混合支付",
          ["多币种结算", "订阅计费引擎", "组合定价中心", "账户与会员域", "订单状态机", "履约调度域"]),
-        ("D02", "增长与营销引擎", "低代码活动编排：自动化触达与多渠道促活工具",
+        ("D02", "增长与营销引擎", "megaphone", "低代码活动编排：自动化触达与多渠道促活工具",
          ["场景化促活组件", "自动化工作流", "投放归因看板", "可视化页面搭建", "行业营销套件", "优惠规则中心"]),
-        ("D03", "数据智能与推荐服务", "数据智能中台：实时特征、个性化推荐与智能风控",
+        ("D03", "数据智能与推荐服务", "chart", "数据智能中台：实时特征、个性化推荐与智能风控",
          ["多路召回引擎", "全景客户画像", "商品知识图谱", "实时标签中心", "异常流量监控", "模型智能反作弊"]),
     ]
-    for (cx, cw), (code, title, sub, items) in zip(c_spans, domains_r1):
-        c.draw_sub_panel(cx, iy, cw, row_h1, title, items, cols=2, code=code, accent=reg.color_for(code), subtitle=sub)
+    for (cx, cw), (code, title, d_icon, sub, items) in zip(c_spans, domains_r1):
+        c.draw_sub_panel(
+            cx, iy, cw, row_h1, title, items, cols=2,
+            code=code, accent=reg.color_for(code), subtitle=sub, icon=d_icon,
+        )
 
     domains_r2 = [
-        ("D04", "合作伙伴与供应服务", "全生命周期管理：入驻审批 / 库存同步 / 清分评分",
+        ("D04", "合作伙伴与供应服务", "partner", "全生命周期管理：入驻审批 / 库存同步 / 清分评分",
          ["多租户开放接入", "商品模型标准化", "联合投放管理", "自动对账结算", "经营分析报表", "履约信用评分"]),
-        ("D05", "智能客服与诊断服务", "智能排障闭环：AI 辅助应答、工单自动化与策略仲裁",
+        ("D05", "智能客服与诊断服务", "headset", "智能排障闭环：AI 辅助应答、工单自动化与策略仲裁",
          ["全渠道工单中心", "智能路由与分派", "全链路诊断工具", "自动赔付策略", "动态仲裁规则库"]),
-        ("D06", "经营分析与配置服务", "统一配置与风控：全局参数、多维指标与审计留痕",
+        ("D06", "经营分析与配置服务", "settings", "统一配置与风控：全局参数、多维指标与审计留痕",
          ["业务规则配置中心", "审批与操作留痕", "实时指标统计分析", "多维自助导出", "业务风控策略台"]),
     ]
-    for (cx, cw), (code, title, sub, items) in zip(c_spans, domains_r2):
-        c.draw_sub_panel(cx, iy + row_h1 + 12.0, cw, row_h2, title, items, cols=2, code=code, accent=reg.color_for(code), subtitle=sub)
+    for (cx, cw), (code, title, d_icon, sub, items) in zip(c_spans, domains_r2):
+        c.draw_sub_panel(
+            cx, iy + row_h1 + 12.0, cw, row_h2, title, items, cols=2,
+            code=code, accent=reg.color_for(code), subtitle=sub, icon=d_icon,
+        )
 
-    # LAYER 03
+    # LAYER 03 — Indigo Theme (Cloud-Native Platform & AI Base)
     l3_y = l2_y + l2_h + 14.0
-    l3_h = 124.0
+    l3_h = 128.0
     ix, iy, iw, ih = c.draw_layer_band(
-        l3_y, l3_h, "LAYER 03", ["云原生与", "AI 底座层"], "D07 · 技术中台", w=main_w
+        l3_y, l3_h, "LAYER 03", ["云原生与", "AI 底座层"], "D07 · 技术中台",
+        w=main_w, theme="indigo", icon="ai",
     )
-    (p1x, p1w), (p2x, p2w), (p3x, p3w) = c.col_rects([1.48, 1.05, 1.0], gap=12.0, x=ix, width=iw)
+    (p1x, p1w), (p2x, p2w), (p3x, p3w) = c.col_rects([1.50, 1.05, 1.0], gap=12.0, x=ix, width=iw)
     c.draw_sub_panel(
         p1x, iy, p1w, ih, "D07-1 标准化公共组件仓库",
-        ["UI 设计组件", "埋点采集 SDK", "统一认证 SSO", "客群圈选引擎", "消息通知中心", "原子风控组件"],
+        [
+            {"label": "UI 设计组件", "icon": "layout"},
+            {"label": "埋点采集 SDK", "icon": "sdk"},
+            {"label": "统一认证 SSO", "icon": "lock"},
+            {"label": "客群圈选引擎", "icon": "users"},
+            {"label": "消息通知中心", "icon": "bell"},
+            {"label": "原子风控组件", "icon": "shield"},
+        ],
         cols=3,
+        icon="cube",
     )
     c.draw_sub_panel(
         p2x, iy, p2w, ih, "D07-2 AI 智能体与模型编排底座",
-        ["多模态智能助手（导览/问答）", "大模型路由与 RAG 编排引擎"],
+        [
+            {"label": "多模态智能助手（导览 / 问答）", "icon": "ai"},
+            {"label": "大模型路由与 RAG 编排引擎", "icon": "search"},
+        ],
         cols=1,
+        icon="ai",
     )
     c.draw_sub_panel(
         p3x, iy, p3w, ih, "D07-3 高并发弹性通路保障",
-        ["异步削峰队列与流量调度", "分布式幂等锁与失败自动补偿"],
+        [
+            {"label": "异步削峰队列与流量调度", "icon": "queue"},
+            {"label": "分布式幂等锁与失败自动补偿", "icon": "bolt"},
+        ],
         cols=1,
+        icon="bolt",
     )
 
-    # LAYER 04
+    # LAYER 04 — Teal Theme (Open Gateway & Integration Bus)
     l4_y = l3_y + l3_h + 14.0
-    l4_h = 116.0
+    l4_h = 120.0
     ix, iy, iw, ih = c.draw_layer_band(
-        l4_y, l4_h, "LAYER 04", ["开放网关", "总线层"], "D08 · 开放集成", w=main_w
+        l4_y, l4_h, "LAYER 04", ["开放网关", "总线层"], "D08 · 开放集成",
+        w=main_w, theme="teal", icon="gateway",
     )
     (p1x, p1w), (p2x, p2w) = c.col_rects([2.05, 1.0], gap=12.0, x=ix, width=iw)
     c.draw_sub_panel(
         p1x, iy, p1w, ih, "D08-1 网关基础治理与流量管控（8 大核心能力）",
         ["统一鉴权", "服务编排", "协议转换", "限流熔断", "灰度发布", "接口封装", "在线调试", "异常告警"],
         cols=4,
+        icon="gateway",
     )
     c.draw_sub_panel(
         p2x, iy, p2w, ih, "D08-2 业务能力开放平台",
-        ["对内标准原子服务目录", "对外生态 OpenAPI 与 Webhook"],
+        [
+            {"label": "对内标准原子服务目录", "icon": "layers"},
+            {"label": "对外生态 OpenAPI 与 Webhook", "icon": "link"},
+        ],
         cols=1,
+        icon="link",
     )
 
-    # Right Vertical Cross-Cutting Pillar
+    # Right Vertical Cross-Cutting Pillar — Executive Slate Theme
     pillar_h = (l4_y + l4_h) - top_layers_y
     c.draw_vertical_pillar(
         c.pad_x + main_w + 14.0, top_layers_y, right_w, pillar_h,
         overline="纵向贯穿 · D09",
         title="统一运维与安全",
         caption="全栈可观测与高可用保障",
+        theme="slate",
+        icon="shield",
         sections=[
             {
-                "title": "D09-1 监控、巡检与可观测",
-                "items": ["链路追踪（APM/OTel）", "态势拓扑大屏", "自动化巡检与拨测"],
+                "title": "D09-1 监控与可观测",
+                "icon": "eye",
+                "items": [
+                    {"label": "链路追踪 APM", "icon": "eye"},
+                    {"label": "态势拓扑大屏", "icon": "dashboard"},
+                    {"label": "自动巡检拨测", "icon": "check"},
+                ],
             },
             {
-                "title": "D09-2 高可用、容灾与自愈",
-                "items": ["多活容灾切换方案", "故障自动愈合引擎"],
+                "title": "D09-2 容灾与自愈",
+                "icon": "server",
+                "items": [
+                    {"label": "多活容灾切换", "icon": "cloud"},
+                    {"label": "故障自动愈合", "icon": "bolt"},
+                ],
             },
             {
-                "title": "D09-3 权限与零信任安全",
-                "items": ["全周期身份治理", "细粒度 RBAC / ABAC", "数据加密与合规审计", "平台级安全风控联动"],
+                "title": "D09-3 零信任安全",
+                "icon": "lock",
+                "items": [
+                    {"label": "全周期身份治理", "icon": "users"},
+                    {"label": "细粒度 RBAC", "icon": "lock"},
+                    {"label": "加密与合规审计", "icon": "shield"},
+                    {"label": "安全风控联动", "icon": "alert"},
+                ],
             },
         ],
     )
 
     c.set_y(l4_y + l4_h + 14.0)
     c.draw_dark_footer(
-        title="底层云原生基础设施与外部生态对接",
-        body="Kubernetes 容器集群 · 分布式关系库 / Redis 缓存 / Kafka 事件流 · 支付清算网关 · 第三方身份认证与云存储服务",
+        title="底层云原生基础设施与主流技术底座支撑",
+        tech_items=[
+            {"label": "Kubernetes", "logo": "kubernetes"},
+            {"label": "Docker", "logo": "docker"},
+            {"label": "PostgreSQL", "logo": "postgresql"},
+            {"label": "Redis 集群", "logo": "redis"},
+            {"label": "Apache Kafka", "logo": "kafka"},
+            {"label": "Elasticsearch", "logo": "elasticsearch"},
+            {"label": "MinIO 对象存储", "logo": "minio"},
+            {"label": "OpenTelemetry", "logo": "opentelemetry"},
+        ],
     )
     return c.save(OUT_DIR / "01_system_architecture.svg")
 
@@ -489,13 +595,13 @@ def gen_04_ai_pipeline_topology(reg: SeriesRegistry) -> Path:
 
     n_app = c.draw_topology_node(
         z0x + 14, ny0, z0w - 28, 86,
-        title="多端消费者应用", subtitle="Web / App / 小程序\n实时行为埋点与智能对话入口",
-        badge="D01", accent=reg.color_for("D01"), icon="users",
+        title="多端消费者应用", subtitle="PC Web / App / 微信小程序\n实时行为埋点与智能对话入口",
+        badge="D01", accent=reg.color_for("D01"), icon="mobile",
     )
     n_bportal = c.draw_topology_node(
         z0x + 14, ny0 + 104, z0w - 28, 86,
         title="运营与智能客服工作台", subtitle="策略编排 / 智能工单诊断\n实时告警与经营分析大屏",
-        badge="D05/06", accent=reg.color_for("D06"), icon="chart",
+        badge="D05/06", accent=reg.color_for("D06"), icon="pc",
     )
     n_ext = c.draw_topology_node(
         z0x + 14, ny0 + 208, z0w - 28, 86,
@@ -505,45 +611,45 @@ def gen_04_ai_pipeline_topology(reg: SeriesRegistry) -> Path:
 
     n_gw = c.draw_topology_node(
         z1x + 14, ny0 + 36, z1w - 28, 100,
-        title="统一开放 API 网关", subtitle="零信任鉴权 / 限流熔断\n协议转换与灰度流量路由",
-        badge="D08", accent=reg.color_for("D08"), icon="shield",
+        title="统一开放 API 网关", subtitle="APISIX / 零信任鉴权 / 限流熔断\n协议转换与灰度流量路由",
+        badge="D08", accent=reg.color_for("D08"), icon="apisix",
     )
     n_mq = c.draw_topology_node(
         z1x + 14, ny0 + 174, z1w - 28, 100,
-        title="弹性削峰事件总线", subtitle="Kafka 事件流 / 幂等调度\n异步补偿与死信重试队列",
-        badge="D07-3", accent="#0D9488", icon="server", status="amber",
+        title="弹性削峰事件总线", subtitle="Apache Kafka / 幂等调度\n异步补偿与死信重试队列",
+        badge="D07-3", accent="#0D9488", icon="kafka", status="amber",
     )
 
     n_agent = c.draw_topology_node(
         z2x + 14, ny0, z2w - 28, 88,
-        title="多模态智能体编排引擎", subtitle="意图识别 / 多轮对话 / 工具调用\nPrompt 管理与内容安全审校",
-        badge="LLM", accent="#B45309", icon="cpu", status="amber",
+        title="多模态智能体编排引擎", subtitle="LangChain / vLLM / 工具调用\nPrompt 管理与内容安全审校",
+        badge="LLM", accent="#B45309", icon="langchain", status="amber",
     )
     n_rec = c.draw_topology_node(
         z2x + 14, ny0 + 104, z2w - 28, 88,
-        title="实时召回与精排推荐引擎", subtitle="多路召回 / 在线模型打分\n千人千面内容与商品推荐",
-        badge="实时", accent="#059669", icon="rocket", status="emerald",
+        title="实时召回与精排推荐引擎", subtitle="PyTorch / Flink 在线模型打分\n千人千面内容与商品推荐",
+        badge="实时", accent="#059669", icon="pytorch", status="emerald",
     )
     n_risk = c.draw_topology_node(
         z2x + 14, ny0 + 208, z2w - 28, 88,
         title="实时反作弊与根因诊断", subtitle="异常行为识别 / 风险拦截\n全链路故障根因自动定位",
-        badge="D03/05", accent=reg.color_for("D05"), icon="alert",
+        badge="D03/05", accent=reg.color_for("D05"), icon="flink",
     )
 
     n_vec = c.draw_topology_node(
         z3x + 14, ny0, z3w - 28, 88,
-        title="向量知识库 & 领域文档", subtitle="多模态向量索引 / 业务规则库\n毫秒级语义检索与增量热更",
-        badge="RAG", accent="#4F46E5", icon="database",
+        title="向量知识库 & 领域文档", subtitle="Milvus 多模态向量索引 / 规则库\n毫秒级语义检索与增量热更",
+        badge="RAG", accent="#4F46E5", icon="milvus",
     )
     n_feat = c.draw_topology_node(
         z3x + 14, ny0 + 104, z3w - 28, 88,
-        title="实时特征库 & 客户画像", subtitle="Redis 集群 / OLAP 实时数仓\n亿级行为特征与动态标签",
-        badge="D03-2", accent="#2563EB", icon="database",
+        title="实时特征库 & 客户画像", subtitle="Redis 集群 / ClickHouse 实时数仓\n亿级行为特征与动态标签",
+        badge="D03-2", accent="#2563EB", icon="redis",
     )
     n_fulfill = c.draw_topology_node(
         z3x + 14, ny0 + 208, z3w - 28, 88,
-        title="核心交易与账务持久层", subtitle="分布式关系库 / 支付清分\n强一致订单事务与对账落库",
-        badge="D01/04", accent="#1E3A5F", icon="server",
+        title="核心交易与账务持久层", subtitle="PostgreSQL 分布式事务 / 清分\n强一致订单落库与自动对账",
+        badge="D01/04", accent="#1E3A5F", icon="postgresql",
     )
 
     c.draw_connector(n_app["right"], n_gw["left"], color="#2563EB", arrow="arrBlue", style="bezier")
@@ -909,7 +1015,13 @@ def gen_09_module_catalog_matrix(reg: SeriesRegistry) -> Path:
             [1.68, 1.0, 1.0],
             [
                 ("D01", "核心交易与订单域", "C端 + 交易中台", [
-                    {"title": "D01-1 多端应用触点", "items": ["Web 旗舰门户", "iOS / Android App", "轻量小程序", "嵌入式 SDK", "多语言国际站"]},
+                    {"title": "D01-1 多端应用触点", "items": [
+                        {"label": "PC Web 门户", "icon": "pc"},
+                        {"label": "iOS / Android App", "icon": "mobile"},
+                        {"label": "微信小程序", "logo": "miniprogram"},
+                        {"label": "嵌入式 SDK", "icon": "sdk"},
+                        {"label": "多语言国际站", "icon": "globe"},
+                    ]},
                     {"title": "D01-2 核心交易服务", "items": ["购物车中心", "订单状态机", "订阅计费引擎", "组合定价中心", "多币种结算", "逆向售后单"]},
                     {"title": "D01-3 核心主数据域", "items": ["账户与会员域", "商品与 SKU 域", "库存调度域", "履约通道域"]},
                 ]),
@@ -1345,6 +1457,300 @@ def gen_13_comparison_hybrid_onepager(reg: SeriesRegistry) -> Path:
     return c.save(OUT_DIR / "13_comparison_hybrid_onepager.svg")
 
 
+def gen_14_technical_architecture(reg: SeriesRegistry) -> Path:
+    c = InfographicCanvas(width=1600, registry=reg)
+    c.draw_header(
+        title="企业级云原生平台 · 全栈技术架构图",
+        subtitle="分层技术选型全景（多端前端 / 网关与网格 / 微服务与 AI 计算 / 数据缓存与流计算）+ 工程效能与云原生底座",
+        badges=[
+            {"text": "4 层技术栈 + 1 纵 DevOps", "color": "#3B82F6"},
+            {"text": "35+ 主流技术组件", "color": "#0EA5E9"},
+            {"text": "云原生多活标准", "color": "#10B981"},
+        ],
+    )
+
+    main_w = 1314.0
+    right_w = 224.0
+    c.draw_actor_strip(
+        actors=[
+            {
+                "title": "PC 浏览器端",
+                "sub": "旗舰门户 / 管理台 / 决策大屏",
+                "color": "#0284C7",
+                "icon": "pc",
+                "channel_icons": ["react", "vue", "typescript"],
+            },
+            {
+                "title": "原生移动 App",
+                "sub": "iOS / Android / 鸿蒙 / Flutter",
+                "color": "#1D4ED8",
+                "icon": "mobile",
+                "channel_icons": ["ios", "android", "harmonyos"],
+            },
+            {
+                "title": "微信生态与 H5",
+                "sub": "微信服务号 / 小程序 / 轻量 H5",
+                "color": "#047857",
+                "icon": "wechat",
+                "channel_icons": ["miniprogram", "html5"],
+            },
+            {
+                "title": "开放生态接入",
+                "sub": "OpenAPI / gRPC / GraphQL",
+                "color": "#0D9488",
+                "icon": "cloud",
+                "channel_icons": ["grpc", "graphql"],
+            },
+        ],
+        main_w=main_w,
+        right_actor={
+            "title": "DevOps & SRE",
+            "sub": "CI/CD / 可观测 / 零信任",
+            "color": "#334155",
+            "icon": "shield",
+            "channel_icons": ["prometheus", "grafana"],
+        },
+        right_w=right_w,
+    )
+
+    top_layers_y = c.cursor_y
+
+    # LAYER 01 — Sky Theme (Multi-Channel Clients & Frontend Stack)
+    l1_h = 130.0
+    ix, iy, iw, ih = c.draw_layer_band(
+        top_layers_y, l1_h, "LAYER 01", ["多端接入与", "前端技术层"], "Web / App / 微信",
+        w=main_w, theme="sky", icon="pc",
+    )
+    (p1x, p1w), (p2x, p2w), (p3x, p3w) = c.col_rects([1.52, 1.05, 1.0], gap=12.0, x=ix, width=iw)
+    c.draw_sub_panel(
+        p1x, iy, p1w, ih, "PC Web 与中后台工程栈",
+        [
+            {"label": "React 19", "logo": "react"},
+            {"label": "Vue 3", "logo": "vue"},
+            {"label": "TypeScript", "logo": "typescript"},
+            {"label": "Next.js SSR", "logo": "nextjs"},
+            {"label": "Vite 构建", "logo": "vite"},
+            {"label": "HTML5 / CSS3", "logo": "html5"},
+        ],
+        cols=3,
+        icon="web",
+    )
+    c.draw_sub_panel(
+        p2x, iy, p2w, ih, "移动端原生与跨端框架",
+        [
+            {"label": "iOS (Swift)", "logo": "ios"},
+            {"label": "Android", "logo": "android"},
+            {"label": "HarmonyOS", "logo": "harmonyos"},
+            {"label": "Flutter 跨端", "logo": "flutter"},
+        ],
+        cols=2,
+        icon="mobile",
+    )
+    c.draw_sub_panel(
+        p3x, iy, p3w, ih, "微信生态与轻量触点",
+        [
+            {"label": "微信公众平台", "logo": "wechat"},
+            {"label": "微信小程序", "logo": "miniprogram"},
+            {"label": "移动 H5 引擎", "logo": "html5"},
+            {"label": "统一埋点 SDK", "icon": "sdk"},
+        ],
+        cols=2,
+        icon="wechat",
+    )
+
+    # LAYER 02 — Teal Theme (API Gateway, Traffic & Service Mesh)
+    l2_y = top_layers_y + l1_h + 14.0
+    l2_h = 124.0
+    ix, iy, iw, ih = c.draw_layer_band(
+        l2_y, l2_h, "LAYER 02", ["接入网关与", "服务网格层"], "南北向 + 东西向",
+        w=main_w, theme="teal", icon="gateway",
+    )
+    (p1x, p1w), (p2x, p2w) = c.col_rects([1.0, 1.32], gap=12.0, x=ix, width=iw)
+    c.draw_sub_panel(
+        p1x, iy, p1w, ih, "边缘接入与 API 流量网关（南北向）",
+        [
+            {"label": "NGINX 边缘代理", "logo": "nginx"},
+            {"label": "Apache APISIX", "logo": "apisix"},
+            {"label": "Kong 开放网关", "logo": "kong"},
+            {"label": "CDN 边缘加速", "icon": "globe"},
+            {"label": "WAF 安全防护", "icon": "shield"},
+            {"label": "LVS 负载均衡", "icon": "gateway"},
+        ],
+        cols=3,
+        icon="gateway",
+    )
+    c.draw_sub_panel(
+        p2x, iy, p2w, ih, "服务网格与高性能通信协议（东西向）",
+        [
+            {"label": "Istio 服务网格", "logo": "istio"},
+            {"label": "Envoy Sidecar", "logo": "envoy"},
+            {"label": "gRPC / Protobuf", "logo": "grpc"},
+            {"label": "GraphQL 聚合", "logo": "graphql"},
+            {"label": "HTTP/3 QUIC", "icon": "bolt"},
+            {"label": "WebSocket 长连", "icon": "link"},
+            {"label": "OpenAPI 3.1", "icon": "sdk"},
+            {"label": "熔断限流治理", "icon": "shield"},
+        ],
+        cols=4,
+        icon="link",
+    )
+
+    # LAYER 03 — Blue Spine + 3 Harmoniously Color-Differentiated Compute Domains
+    l3_y = l2_y + l2_h + 14.0
+    l3_h = 178.0
+    ix, iy, iw, ih = c.draw_layer_band(
+        l3_y, l3_h, "LAYER 03", ["微服务与 AI", "计算编排层"], "业务 / AI / 流计算",
+        w=main_w, theme="blue", icon="cpu",
+    )
+    c_spans = c.col_rects([1.06, 1.04, 1.0], gap=12.0, x=ix, width=iw)
+    tech_clusters = [
+        (
+            "T01",
+            "核心微服务与多语言运行时",
+            "#1D4ED8",
+            "server",
+            "高并发事务、BFF 聚合与服务注册配置中心",
+            [
+                {"label": "Java 21 LTS", "logo": "java"},
+                {"label": "Spring Boot 3", "logo": "spring"},
+                {"label": "Go 高并发服务", "logo": "go"},
+                {"label": "Node.js BFF", "logo": "nodejs"},
+                {"label": "Rust 核心组件", "logo": "rust"},
+                {"label": "Nacos 注册配置", "logo": "nacos"},
+            ],
+        ),
+        (
+            "T02",
+            "AI 大模型推理与智能体编排",
+            "#4F46E5",
+            "ai",
+            "模型路由、低延迟推理、RAG 检索与工具调用",
+            [
+                {"label": "Python 3.12", "logo": "python"},
+                {"label": "PyTorch 模型", "logo": "pytorch"},
+                {"label": "vLLM 推理加速", "logo": "vllm"},
+                {"label": "LangChain 编排", "logo": "langchain"},
+                {"label": "OpenAI 兼容接口", "logo": "openai"},
+                {"label": "MCP 工具协议", "logo": "mcp"},
+            ],
+        ),
+        (
+            "T03",
+            "消息总线与实时流计算引擎",
+            "#0D9488",
+            "queue",
+            "异步削峰解耦、亿级事件流处理与离线数仓",
+            [
+                {"label": "Apache Kafka", "logo": "kafka"},
+                {"label": "RocketMQ", "logo": "rocketmq"},
+                {"label": "RabbitMQ", "logo": "rabbitmq"},
+                {"label": "Apache Flink", "logo": "flink"},
+                {"label": "Apache Spark", "logo": "spark"},
+                {"label": "分布式幂等调度", "icon": "bolt"},
+            ],
+        ),
+    ]
+    for (cx, cw), (code, title, accent, d_icon, sub, items) in zip(c_spans, tech_clusters):
+        c.draw_sub_panel(
+            cx, iy, cw, ih, title, items, cols=2,
+            code=code, accent=accent, subtitle=sub, icon=d_icon,
+        )
+
+    # LAYER 04 — Indigo Theme (Data Persistence, Cache, Search & Vector Store)
+    l4_y = l3_y + l3_h + 14.0
+    l4_h = 124.0
+    ix, iy, iw, ih = c.draw_layer_band(
+        l4_y, l4_h, "LAYER 04", ["数据存储与", "检索引擎层"], "关系 / 缓存 / 向量",
+        w=main_w, theme="indigo", icon="database",
+    )
+    (p1x, p1w), (p2x, p2w), (p3x, p3w) = c.col_rects([1.12, 1.15, 0.82], gap=12.0, x=ix, width=iw)
+    c.draw_sub_panel(
+        p1x, iy, p1w, ih, "关系型与文档数据库",
+        [
+            {"label": "PostgreSQL 16", "logo": "postgresql"},
+            {"label": "MySQL 8.0", "logo": "mysql"},
+            {"label": "MongoDB 文档库", "logo": "mongodb"},
+            {"label": "读写分离与分片", "icon": "database"},
+        ],
+        cols=2,
+        icon="database",
+    )
+    c.draw_sub_panel(
+        p2x, iy, p2w, ih, "内存缓存、全文与向量检索",
+        [
+            {"label": "Redis Cluster", "logo": "redis"},
+            {"label": "Elasticsearch", "logo": "elasticsearch"},
+            {"label": "Milvus 向量库", "logo": "milvus"},
+            {"label": "语义缓存引擎", "icon": "bolt"},
+        ],
+        cols=2,
+        icon="search",
+    )
+    c.draw_sub_panel(
+        p3x, iy, p3w, ih, "实时数仓与对象存储",
+        [
+            {"label": "ClickHouse OLAP", "logo": "clickhouse"},
+            {"label": "MinIO 对象存储", "logo": "minio"},
+        ],
+        cols=1,
+        icon="chart",
+    )
+
+    # Right Vertical Pillar — Slate Theme (DevOps, Observability & Security)
+    pillar_h = (l4_y + l4_h) - top_layers_y
+    c.draw_vertical_pillar(
+        c.pad_x + main_w + 14.0, top_layers_y, right_w, pillar_h,
+        overline="纵向贯穿 · DevOps",
+        title="工程效能与可观测",
+        caption="自动化交付与稳定保障",
+        theme="slate",
+        icon="shield",
+        sections=[
+            {
+                "title": "CI/CD 与 IaC",
+                "icon": "rocket",
+                "items": [
+                    {"label": "GitLab 代码库", "logo": "gitlab"},
+                    {"label": "GitHub Actions", "logo": "github"},
+                    {"label": "Jenkins 流水线", "logo": "jenkins"},
+                    {"label": "Terraform IaC", "logo": "terraform"},
+                ],
+            },
+            {
+                "title": "全栈可观测性",
+                "icon": "eye",
+                "items": [
+                    {"label": "Prometheus", "logo": "prometheus"},
+                    {"label": "Grafana 看板", "logo": "grafana"},
+                    {"label": "OpenTelemetry", "logo": "opentelemetry"},
+                ],
+            },
+            {
+                "title": "零信任安全",
+                "icon": "lock",
+                "items": [
+                    {"label": "OIDC / RBAC", "icon": "lock"},
+                    {"label": "mTLS / WAF 防护", "icon": "shield"},
+                ],
+            },
+        ],
+    )
+
+    c.set_y(l4_y + l4_h + 14.0)
+    c.draw_dark_footer(
+        title="云原生容器底座与底层算力基础设施（IaaS / CaaS）",
+        tech_items=[
+            {"label": "Kubernetes 集群", "logo": "kubernetes"},
+            {"label": "Docker 容器引擎", "logo": "docker"},
+            {"label": "Helm 应用编排", "logo": "helm"},
+            {"label": "Linux 内核", "logo": "linux"},
+            {"label": "GPU 推理算力池", "icon": "cpu"},
+            {"label": "跨可用区多活容灾", "icon": "cloud"},
+        ],
+    )
+    return c.save(OUT_DIR / "14_technical_architecture.svg")
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     reg = build_shared_registry()
@@ -1362,6 +1768,7 @@ def main() -> None:
         gen_11_swimlane_governance(reg),
         gen_12_org_wbs_tree_tb(reg),
         gen_13_comparison_hybrid_onepager(reg),
+        gen_14_technical_architecture(reg),
     ]
     for f in files:
         print(f"Generated: {f}")

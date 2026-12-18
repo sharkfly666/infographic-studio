@@ -10,7 +10,8 @@ Built on a frozen corporate design system (`executive-navy`), a pure Python 3 pr
 
 ## Key Features
 
-- **100% Locked Design System (`scripts/design_tokens.py`)**: Single source of truth for canvas `#F3F6FB`, deep navy master banners, soft card shadows, CJK/Latin-calibrated typography, cool corporate domain accents, **pure neutral structural defaults**, and opt-in semantic visual tones (no unsolicited status tags!).
+- **100% Locked Design System (`scripts/design_tokens.py`)**: Single source of truth for canvas `#F3F6FB`, deep navy master banners, soft card shadows, CJK/Latin-calibrated typography, **harmonious low-saturation layer themes (`LAYER_THEMES`)**, **subtle pastel domain companions (`DOMAIN_SURFACE_MAP`)**, **pure neutral structural defaults**, and opt-in semantic visual tones (no unsolicited status tags!).
+- **Pure-SVG Client Icons & 50+ Official Tech Stack Logos (`scripts/icon_library.py`)**: Built-in offline vector icon pack for C-end channels & devices (`PC`, `Web`, `Mobile App`, `WeChat`, `Mini Program`, `H5`, `SDK`, `Dashboard`) plus 50+ official multi-color tech stack logos (`React`, `Vue`, `TypeScript`, `iOS`, `Android`, `HarmonyOS`, `NGINX`, `APISIX`, `Istio`, `Java`, `Spring`, `Go`, `Python`, `Kafka`, `Redis`, `PostgreSQL`, `MySQL`, `Milvus`, `Kubernetes`, `Docker`, `Prometheus`, `Grafana`, `PyTorch`, `LangChain`, etc.) — eliminating monotonous text-only architecture walls.
 - **Cross-Diagram Series Consistency (`SeriesRegistry`)**: Bind domain/subsystem IDs to deterministic accent colors in a shared `series_registry.json` so multi-diagram decks stay visually unified.
 - **14 Composable Layout Archetypes + Freeform Hybrid Canvas (`scripts/infographic_kit.py` + `scripts/diagram_engines.py`)**:
   1. Layered Architecture (Actors + Horizontal Layers + Vertical Cross-Cutting Pillar + Dark Footer)
@@ -34,14 +35,14 @@ Built on a frozen corporate design system (`executive-navy`), a pure Python 3 pr
 
 ## Showcase Gallery (`examples/output/`)
 
-All 13 diagrams below are generated directly from [`examples/showcase_suite.py`](./examples/showcase_suite.py) sharing a single `SeriesRegistry` and verified with `render_and_verify.py --strict`.
+All 14 diagrams below are generated directly from [`examples/showcase_suite.py`](./examples/showcase_suite.py) sharing a single `SeriesRegistry` and verified with `render_and_verify.py --strict`.
 
 | # | Archetype | Vector Source |
 | :---: | :--- | :--- |
-| 01 | [Layered System Architecture (Pure Structural Default)](#01--layered-system-architecture) | [SVG](./examples/output/01_system_architecture.svg) |
+| 01 | [Layered System Architecture (Harmonious Layer/Domain Colors + Channel Icons)](#01--layered-system-architecture) | [SVG](./examples/output/01_system_architecture.svg) |
 | 02 | [Data & Resource Allocation Dashboard](#02--data--resource-allocation-dashboard) | [SVG](./examples/output/02_resource_dashboard.svg) |
 | 03 | [Phased Delivery Roadmap & As-Is / To-Be Evolution](#03--phased-delivery-roadmap--evolution) | [SVG](./examples/output/03_delivery_roadmap.svg) |
-| 04 | [Multi-Zone AI & Data Pipeline Topology](#04--multi-zone-ai--data-pipeline-topology) | [SVG](./examples/output/04_ai_pipeline_topology.svg) |
+| 04 | [Multi-Zone AI & Data Pipeline Topology (with Tech Stack Logos)](#04--multi-zone-ai--data-pipeline-topology) | [SVG](./examples/output/04_ai_pipeline_topology.svg) |
 | 05 | [UML / System Interaction Sequence Diagram](#05--interaction-sequence-diagram) | [SVG](./examples/output/05_sequence_diagram.svg) |
 | 06 | [Conditional Branching Decision Flowchart](#06--conditional-decision-flowchart) | [SVG](./examples/output/06_decision_flowchart.svg) |
 | 07 | [BPMN Cross-Lane Collaborative Swimlane](#07--bpmn-cross-lane-swimlane) | [SVG](./examples/output/07_cross_swimlane_bpmn.svg) |
@@ -51,9 +52,10 @@ All 13 diagrams below are generated directly from [`examples/showcase_suite.py`]
 | 11 | [End-to-End Business Swimlanes & Governance Stack](#11--business-swimlanes--governance) | [SVG](./examples/output/11_swimlane_governance.svg) |
 | 12 | [Top-Down Organization & Delivery Team Tree (`TB`)](#12--organization--team-tree-tb) | [SVG](./examples/output/12_org_wbs_tree_tb.svg) |
 | 13 | [Multi-Scheme Comparison & Hybrid Executive One-Pager](#13--multi-scheme-comparison--hybrid-one-pager) | [SVG](./examples/output/13_comparison_hybrid_onepager.svg) |
+| 14 | [Cloud-Native Technical Architecture (35+ Official Tech Stack Logos)](#14--cloud-native-technical-architecture) | [SVG](./examples/output/14_technical_architecture.svg) |
 
 ### 01 · Layered System Architecture
-*Pure structural default (`4 Horizontal Layers + 1 Cross-Cutting Vertical Pillar + Dark Infra Bar`, zero unsolicited status tags).*
+*Harmonious multi-layer color themes (`sky`/`blue`/`indigo`/`teal` + `slate` pillar), whisper-soft domain card tints (`D01`–`D06`), client/channel icons (`PC`, `App`, `WeChat`, `Mini Program`, `H5`, `SDK`), and official infra tech logo bar.*
 ![01 Layered System Architecture](./examples/output/01_system_architecture.png)
 
 ### 02 · Data & Resource Allocation Dashboard
@@ -104,6 +106,10 @@ All 13 diagrams below are generated directly from [`examples/showcase_suite.py`]
 *Decision KPI strip + multi-option scoring matrix with heatbars + 3-year TCO donut chart + ARB landing guardrails.*
 ![13 Multi-Scheme Comparison & Hybrid One-Pager](./examples/output/13_comparison_hybrid_onepager.png)
 
+### 14 · Cloud-Native Technical Architecture
+*Full-stack technical architecture with harmonious layer & compute-cluster color separation plus 35+ pure-vector official tech stack logos (`React`, `Vue`, `iOS`, `Android`, `HarmonyOS`, `WeChat`, `Mini Program`, `NGINX`, `APISIX`, `Istio`, `Java`, `Spring`, `Go`, `Python`, `PyTorch`, `Kafka`, `Redis`, `PostgreSQL`, `Milvus`, `Kubernetes`, `Docker`, `Prometheus`, `Grafana`, etc.).*
+![14 Cloud-Native Technical Architecture](./examples/output/14_technical_architecture.png)
+
 ---
 
 ## Directory Structure
@@ -117,7 +123,8 @@ infographic-studio/
 ├── NOTICE                        # Required attribution & commercial licensing notice
 ├── .gitignore
 ├── scripts/
-│   ├── design_tokens.py          # Frozen visual tokens & approved palette allowlist
+│   ├── design_tokens.py          # Frozen visual tokens, layer themes, domain surfaces & palette allowlist
+│   ├── icon_library.py           # 36 pure-SVG UI/channel icons + 50+ official vector tech stack logos
 │   ├── diagram_engines.py        # Sequence, Flowchart, BPMN Cross-Swimlane & Tree engines
 │   ├── infographic_kit.py        # Pure Python 3 stdlib vector layout SDK
 │   ├── svg_editor.py             # Safe surgical SVG editor & card outline extractor
@@ -128,8 +135,8 @@ infographic-studio/
 │   ├── component-api.md          # Portable Python SDK API cheat sheet
 │   └── editing-existing.md       # 3-tier protocol for modifying existing infographics
 └── examples/
-    ├── showcase_suite.py         # Runnable 13-diagram complete archetype showcase generator
-    └── output/                   # Pre-rendered full gallery (01–13 SVGs + 2x Retina PNGs)
+    ├── showcase_suite.py         # Runnable 14-diagram complete archetype showcase generator
+    └── output/                   # Pre-rendered full gallery (01–14 SVGs + 2x Retina PNGs)
 ```
 
 ---

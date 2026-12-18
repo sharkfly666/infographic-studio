@@ -9,6 +9,34 @@
     <stop offset="0%" stop-color="#1D3F6E"/>
     <stop offset="100%" stop-color="#2A5894"/>
   </linearGradient>
+  <linearGradient id="layerGrad_sky" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#0369A1"/>
+    <stop offset="100%" stop-color="#0284C7"/>
+  </linearGradient>
+  <linearGradient id="layerGrad_blue" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#1E40AF"/>
+    <stop offset="100%" stop-color="#2563EB"/>
+  </linearGradient>
+  <linearGradient id="layerGrad_indigo" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#4338CA"/>
+    <stop offset="100%" stop-color="#4F46E5"/>
+  </linearGradient>
+  <linearGradient id="layerGrad_teal" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#0F766E"/>
+    <stop offset="100%" stop-color="#0D9488"/>
+  </linearGradient>
+  <linearGradient id="layerGrad_emerald" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#047857"/>
+    <stop offset="100%" stop-color="#059669"/>
+  </linearGradient>
+  <linearGradient id="layerGrad_slate" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#1E293B"/>
+    <stop offset="100%" stop-color="#334155"/>
+  </linearGradient>
+  <linearGradient id="layerGrad_amber" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#92400E"/>
+    <stop offset="100%" stop-color="#B45309"/>
+  </linearGradient>
   <linearGradient id="opsGrad" x1="0%" y1="0%" x2="0%" y2="100%">
     <stop offset="0%" stop-color="#1E3A5F"/>
     <stop offset="100%" stop-color="#335C85"/>
@@ -126,7 +154,7 @@
 <text x="818.95" y="319.12" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700">245 人天 (17.3%)</text>
 <text x="44" y="351.88" fill="#334155" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600">D04 合作伙伴与供应</text>
 <rect x="182.53" y="338.7" width="626.42" height="18.34" rx="4" fill="#F1F5F9"/>
-<rect x="182.53" y="338.7" width="440.45" height="18.34" rx="4" fill="#0F766E"/>
+<rect x="182.53" y="338.7" width="440.45" height="18.34" rx="4" fill="#047857"/>
 <text x="818.95" y="351.88" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700">225 人天 (15.8%)</text>
 <text x="44" y="384.62" fill="#334155" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600">D02 增长与营销引擎</text>
 <rect x="182.53" y="371.45" width="626.42" height="18.34" rx="4" fill="#F1F5F9"/>
@@ -146,7 +174,7 @@
 <text x="818.95" y="482.88" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700">105 人天 (7.4%)</text>
 <text x="44" y="515.62" fill="#334155" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600">D06 / D08 配置与网关</text>
 <rect x="182.53" y="502.45" width="626.42" height="18.34" rx="4" fill="#F1F5F9"/>
-<rect x="182.53" y="502.45" width="176.18" height="18.34" rx="4" fill="#1E40AF"/>
+<rect x="182.53" y="502.45" width="176.18" height="18.34" rx="4" fill="#B45309"/>
 <text x="818.95" y="515.62" fill="#0F172A" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700">90 人天 (6.3%)</text>
 <rect x="955.84" y="204" width="620.16" height="342" rx="10" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.2" filter="url(#cardShadow)"/>
 <text x="975.84" y="232" fill="#1B365D" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700">优先级投入占比结构</text>
@@ -203,7 +231,7 @@
 <text x="1216" y="717" fill="#334155" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12">提前锁定 GPU 推理算力配额与内容安全审校</text>
 <rect x="44" y="732" width="1512" height="38" fill="#FFFFFF"/>
 <line x1="44" y1="770" x2="1556" y2="770" stroke="#E2E8F0" stroke-width="1"/>
-<text x="56" y="755" fill="#0F766E" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700">D04 合作生态</text>
+<text x="56" y="755" fill="#047857" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700">D04 合作生态</text>
 <text x="280" y="755" fill="#334155" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12">多租户开放接入 / 联合投放 / 自动对账评分</text>
 <rect x="626.05" y="739" width="59.9" height="24" rx="5" fill="#FDE8E8" stroke="#F8B4B4" stroke-width="1"/>
 <text x="656" y="754.84" fill="#9B1C1C" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">P0 必保</text>
